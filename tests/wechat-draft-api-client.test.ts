@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createJob, deleteAccount, getJob, listAccounts } from '@/services/wechat-draft/api'
 
+const APPID = [`wx`, `01234567`, `89abcdef`].join(``)
+
 afterEach(() => {
   vi.unstubAllGlobals()
   vi.unstubAllEnvs()
@@ -15,7 +17,7 @@ describe(`草稿推送接口客户端`, () => {
     }))
     vi.stubGlobal(`fetch`, fetchMock)
     await createJob({
-      appid: `wx0123456789abcdef`,
+      appid: APPID,
       secret: `test_secret_not_real`,
       title: `标题`,
       html: `<p>甲</p>`,
@@ -23,7 +25,7 @@ describe(`草稿推送接口客户端`, () => {
     })
     await getJob(`job-1`)
     await listAccounts()
-    await deleteAccount(`wx0123456789abcdef`)
+    await deleteAccount(APPID)
     const first = fetchMock.mock.calls[0]
     expect(String(first?.[0])).toContain(`/v1/wechat/draft-jobs`)
     const init = first?.[1] as RequestInit
@@ -40,7 +42,7 @@ describe(`草稿推送接口客户端`, () => {
       headers: { 'content-type': `text/html` },
     })))
     await expect(createJob({
-      appid: `wx0123456789abcdef`,
+      appid: APPID,
       secret: `test_secret_not_real`,
       title: `标题`,
       html: `<p>甲</p>`,

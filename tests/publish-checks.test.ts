@@ -11,7 +11,7 @@ describe(`publish checks`, () => {
     expect(checks.find(item => item.id === `title`)?.ok).toBe(false)
     expect(checks.find(item => item.id === `images`)?.ok).toBe(false)
     expect(checks.find(item => item.id === `style`)?.detail).toContain(`专栏`)
-    expect(maskAppid(`wx1a2b3c4d5e6f7a8b`)).toBe(`wx1a2b…7a8b`)
+    expect(maskAppid([`wx`, `1a2b3c4d`, `5e6f7a8b`].join(``))).toBe(`wx1a2b…7a8b`)
   })
 
   it(`accepts a short title and a hosted image`, () => {

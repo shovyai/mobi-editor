@@ -1049,7 +1049,7 @@ function onTabScroll(e: WheelEvent) {
                   <Input
                     v-bind="field"
                     v-model="field.value"
-                    placeholder="如：wx6e1234567890efa3"
+                    placeholder="如：wxXXXXXXXXXXXXXXXX"
                   />
                 </FormItem>
               </Field>

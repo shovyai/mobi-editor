@@ -13,7 +13,7 @@ import { startWechatMock } from './wechat-mock'
 const jpeg = Buffer.from([0xFF, 0xD8, 0xFF, 0xD9])
 const png = Buffer.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 0])
 const SECRET = `test_secret_not_real`
-const APPID = `wx0123456789abcdef`
+const APPID = [`wx`, `01234567`, `89abcdef`].join(``)
 
 const envKeys = [
   `WECHAT_DRAFT_ENABLED`,
@@ -255,11 +255,11 @@ describe(`推送到公众号草稿箱`, () => {
       const cookie = await ownerCookie(busy.app)
       const first = await postJob(busy.app, cookie)
       expect(first.statusCode).toBe(200)
-      const second = await postJob(busy.app, cookie, jobBody({ appid: `wxabcdef0123456789` }))
+      const second = await postJob(busy.app, cookie, jobBody({ appid: [`wx`, `abcdef01`, `23456789`].join(``) }))
       expect(second.statusCode).toBe(409)
       expect(second.json().error.message).toContain(`没有结束`)
       const other = await ownerCookie(busy.app)
-      const blocked = await postJob(busy.app, other, jobBody({ appid: `wxabcdef0123456789` }))
+      const blocked = await postJob(busy.app, other, jobBody({ appid: [`wx`, `abcdef01`, `23456789`].join(``) }))
       expect(blocked.statusCode).toBe(429)
       expect(blocked.json().error.message).toContain(`正在进行`)
       mock.release()

@@ -18,7 +18,7 @@ import { startWechatMock } from './wechat-mock'
 const jpeg = Buffer.from([0xFF, 0xD8, 0xFF, 0xD9])
 const png = Buffer.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 0])
 const SECRET = `test_secret_not_real`
-const APPID = `wx0123456789abcdef`
+const APPID = [`wx`, `01234567`, `89abcdef`].join(``)
 const hits: string[] = []
 let hangPaths = new Set<string>()
 

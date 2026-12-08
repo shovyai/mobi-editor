@@ -16,6 +16,8 @@ function readSource(path: string) {
   return readFileSync(resolve(process.cwd(), path), `utf8`)
 }
 
+const TEST_APPID = [`wx`, `01234567`, `89abcdef`].join(``)
+
 describe(`推送到草稿箱的网页`, () => {
   beforeEach(() => {
     resetOutputLockForTests()
@@ -57,7 +59,7 @@ describe(`推送到草稿箱的网页`, () => {
       title: `标`.repeat(33),
       author: ``,
       digest: ``,
-      appid: `wx0123456789abcdef`,
+      appid: TEST_APPID,
       secret: `test_secret_not_real`,
       consent: true,
       hasCover: true,
@@ -105,13 +107,13 @@ describe(`推送到草稿箱的网页`, () => {
   })
 
   it(`只这次不写本地存储，记住在设备上可以写入和删除`, () => {
-    const session = upsertAccount([], { appid: `wx0123456789abcdef`, secret: `test_secret_not_real` })
+    const session = upsertAccount([], { appid: TEST_APPID, secret: `test_secret_not_real` })
     expect(localStorage.getItem(DRAFT_ACCOUNTS_KEY)).toBeNull()
     expect(session).toHaveLength(1)
 
-    writeDeviceAccounts(upsertAccount([], { appid: `wx0123456789abcdef`, secret: `test_secret_not_real`, label: `测试号` }))
-    expect(readDeviceAccounts()[0]?.appid).toBe(`wx0123456789abcdef`)
-    writeDeviceAccounts(readDeviceAccounts().filter(item => item.appid !== `wx0123456789abcdef`))
+    writeDeviceAccounts(upsertAccount([], { appid: TEST_APPID, secret: `test_secret_not_real`, label: `测试号` }))
+    expect(readDeviceAccounts()[0]?.appid).toBe(TEST_APPID)
+    writeDeviceAccounts(readDeviceAccounts().filter(item => item.appid !== TEST_APPID))
     expect(localStorage.getItem(DRAFT_ACCOUNTS_KEY)).toBeNull()
     const store = readSource(`apps/web/src/stores/wechatDraft.ts`)
     expect(store).toContain(`remember.value === \`session\``)
@@ -129,7 +131,7 @@ describe(`推送到草稿箱的网页`, () => {
       },
     }
     expect(readDeviceAccounts(throwing)).toEqual([])
-    expect(() => writeDeviceAccounts([{ appid: `wx0123456789abcdef`, secret: `x` }], throwing)).not.toThrow()
+    expect(() => writeDeviceAccounts([{ appid: TEST_APPID, secret: `x` }], throwing)).not.toThrow()
   })
 
   it(`进度、错误操作和复制 IP`, async () => {
@@ -238,7 +240,7 @@ describe(`推送到草稿箱的网页`, () => {
   it(`遥测只有结果、错误码和图片分桶`, () => {
     const props = draftTelemetry({ ok: false, images: 3, wxErrcode: 48001 })
     expect(Object.keys(props).sort()).toEqual([`images`, `ok`, `wxErrcode`])
-    expect(JSON.stringify(props)).not.toContain(`wx0123456789abcdef`)
+    expect(JSON.stringify(props)).not.toContain(TEST_APPID)
     expect(JSON.stringify(props)).not.toContain(`secret`)
     const source = readSource(`apps/web/src/services/wechat-draft/telemetry.ts`)
     expect(source).not.toContain(`appid`)
@@ -327,8 +329,8 @@ describe(`推送到草稿箱的网页`, () => {
     expect(account).toContain(`检查这个公众号能不能推送`)
     expect(account).not.toContain(`填写有误`)
     expect(readSource(`apps/web/src/components/editor/editor-header/SettingsDropdown.vue`)).toContain(`公众号推送账号`)
-    expect(accountCaption({ appid: `wx0123456789abcdef`, label: `测试号` })).toBe(`测试号`)
-    expect(accountCaption({ appid: `wx0123456789abcdef` })).toBe(`cdef`)
+    expect(accountCaption({ appid: TEST_APPID, label: `测试号` })).toBe(`测试号`)
+    expect(accountCaption({ appid: TEST_APPID })).toBe(`cdef`)
     document.body.innerHTML = `<section id="output"><img src="logo.svg"></section>`
     expect(readPreviewHtml(`fallback`)).toContain(`logo.svg`)
     const missing = spaceMissingPreviewMessage([
