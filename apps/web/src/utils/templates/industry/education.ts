@@ -1,0 +1,40 @@
+import type { BuiltinTemplate } from '../types'
+
+export const education: BuiltinTemplate = {
+  id: `industry-education`,
+  name: `教育培训`,
+  group: `industry`,
+  tags: [`教育`, `培训`, `招生`, `课程`],
+  themeId: `sequence`,
+  summary: `一门课的招生文章：课程亮点、适合人群、课程安排、师资、报名方式`,
+  parts: [
+    `# 【课程名称】开始招生：【一句话说明这门课帮谁解决什么问题】`,
+    `> 【一句话钩子：读者为什么现在值得了解这门课？】`,
+    { block: `heading-swiss-index`, state: { title: `课程亮点`, subtitle: `先看这三点`, number: `01` } },
+    `【课程名称】面向【学段/人群】，围绕【课程主题】展开，采用【线上直播/录播/线下面授】的形式，共【课时数】课时，周期【起止时间】。\n\n**【亮点一】**：【具体做法，如授课方式、班级规模、练习与反馈安排】。\n\n**【亮点二】**：【具体做法】。\n\n**【亮点三】**：【具体做法】。`,
+    { block: `heading-swiss-index`, state: { title: `适合人群`, subtitle: `对号入座`, number: `02` } },
+    `适合：【人群一，如目前处于什么阶段】；【人群二】；【人群三】。\n\n暂不适合：【说明哪些情况建议先不报名，帮读者自己判断】。`,
+    { block: `heading-swiss-index`, state: { title: `课程安排`, subtitle: `从开课到结课`, number: `03` } },
+    {
+      block: `list-flow-stations`,
+      state: {
+        item1: `【第一阶段：名称】`,
+        item1Desc: `【时间 · 学习内容 · 阶段目标】`,
+        item2: `【第二阶段：名称】`,
+        item2Desc: `【时间 · 学习内容 · 阶段目标】`,
+        item3: `【第三阶段：名称】`,
+        item3Desc: `【时间 · 学习内容 · 阶段目标】`,
+        item4: `【第四阶段：名称】`,
+        item4Desc: `【时间 · 学习内容 · 阶段目标】`,
+        item5: ``,
+        item6: ``,
+      },
+    },
+    { block: `heading-swiss-index`, state: { title: `师资介绍`, subtitle: `谁来上课`, number: `04` } },
+    `**【老师一姓名】**｜【职称或身份】：【教学经历、擅长方向、教学风格，只写可核实的信息】。\n\n**【老师二姓名】**｜【职称或身份】：【教学经历、擅长方向、教学风格，只写可核实的信息】。`,
+    { block: `heading-swiss-index`, state: { title: `报名方式`, subtitle: `名额与时间`, number: `05` } },
+    `报名时间：【起止时间】。开课时间：【开课日期】。课程费用：【费用及退费规则】。\n\n想先了解再决定？可以【试听或咨询方式】。`,
+    { block: `card-contact-mark`, state: { title: `【机构名称】招生咨询`, subtitle: `【咨询老师或部门】`, meta: `【咨询电话或微信号 · 咨询时间】`, linkUrl: `` } },
+    { block: `interactive-signal-follow`, state: { accountName: `【公众号名称】`, subtitle: `关注我们，获取开课信息：【后续课程、公开课或学习资料预告】` } },
+  ],
+}

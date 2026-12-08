@@ -1,0 +1,88 @@
+<script setup lang='ts'>
+import { Compartment } from '@codemirror/state'
+import { EditorView } from '@codemirror/view'
+import { javascriptSetup, theme } from '@mobi/shared'
+import { useAccountProfileStore } from '@/stores/accountProfile'
+import { useUIStore } from '@/stores/ui'
+import { removeLeft } from '@/utils'
+import { store } from '@/utils/storage'
+
+const code = store.reactive(`formCustomConfig`, removeLeft(`
+  const { file, util, okCb, errCb } = CUSTOM_ARG
+  param = new FormData()
+  param.append('file', file)
+  util.axios.post('${window.location.origin}/upload', param, {
+    headers: { 'Content-Type': 'multipart/form-data' }
+  }).then(res => {
+    okCb(res.url)
+  }).catch(err => {
+    errCb(err)
+  })
+`).trim())
+
+const formCustomTextarea = useTemplateRef<HTMLDivElement>(`formCustomTextarea`)
+
+const uiStore = useUIStore()
+const profileStore = useAccountProfileStore()
+const { isDark } = storeToRefs(uiStore)
+const { imgHost } = storeToRefs(profileStore)
+
+const editor = ref<EditorView | null>(null)
+
+const themeCompartment = new Compartment()
+
+onMounted(() => {
+  const editorView = new EditorView({
+    parent: formCustomTextarea.value!,
+    extensions: [javascriptSetup(), themeCompartment.of(theme(isDark.value))],
+    doc: code.value,
+  })
+
+  editor.value = editorView
+})
+
+watch(isDark, (dark) => {
+  editor.value?.dispatch({
+    effects: themeCompartment.reconfigure(theme(dark)),
+  })
+})
+
+onUnmounted(() => {
+  if (editor.value) {
+    editor.value.destroy()
+  }
+})
+
+function formCustomSave() {
+  const str = editor.value!.state.doc.toString()
+  code.value = str
+  imgHost.value = `formCustom`
+  toast.success(`保存成功，已用作当前图床`)
+}
+</script>
+
+<template>
+  <div class="flex flex-col flex-1 overflow-hidden">
+    <div class="flex-1 overflow-y-auto p-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden space-y-4">
+      <div class="h-60 border border-mobi-line rounded-lg flex flex-col overflow-y-auto">
+        <div
+          ref="formCustomTextarea"
+          class="flex-1 custom-codemirror"
+        />
+      </div>
+    </div>
+    <DialogFooter class="p-1">
+      <Button @click="formCustomSave">
+        保存配置
+      </Button>
+    </DialogFooter>
+  </div>
+</template>
+
+<style scoped>
+@media (max-width: 768px) {
+  :deep(.CodeMirror) {
+    font-size: var(--mobi-fs-sm);
+  }
+}
+</style>

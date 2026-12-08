@@ -1,0 +1,182 @@
+/* 编辑黑白：把整篇文章做成编辑部终校版，栏线、校样签与黑红批注只落在关键节点。 */
+
+section,
+container {
+  --theme-accent: var(--md-primary-color);
+  --theme-ink: #080808;
+  --theme-body: #373737;
+  --theme-dim: #686868;
+  --theme-line: #d2d2d2;
+  --theme-surface: #f3f3f1;
+  --theme-paper: #ffffff;
+  --theme-panel: #fafafa;
+
+  --sk-space: 1;
+  --sk-h1-lead: 1.88;
+  --sk-h1-trail: 0.94;
+  --sk-h2-lead: 1.88;
+  --sk-h2-trail: 0.94;
+  --sk-h3-lead: 1.88;
+  --sk-h3-trail: 0.94;
+  --sk-h1-scale: 1.68;
+  --sk-h2-scale: 1.38;
+  --sk-h3-scale: 1.25;
+  --sk-h4-scale: 1.12;
+  --sk-h1-weight: 900;
+  --sk-h2-weight: 850;
+  --sk-h3-weight: 800;
+  --sk-radius: 0px;
+  --sk-body-leading: 1.84;
+  --sk-body-tracking: 0.025em;
+  --sk-list-indent: 1.55em;
+  --sk-marker-color: var(--theme-accent);
+  --sk-code-radius: 0px;
+  --sk-code-color: #202020;
+  --sk-code-surface: #eeeeec;
+  --sk-cell-pad: 0.76em 0.82em;
+  --sk-table-head-surface: var(--theme-ink);
+  --sk-table-head-ink: #ffffff;
+  --sk-table-head-line: var(--theme-ink);
+  --sk-table-zebra: #f5f5f3;
+  --sk-img-radius: 0px;
+  --sk-link-color: var(--theme-ink);
+  --sk-em-color: #555555;
+  --sk-hr-color: var(--theme-ink);
+}
+
+h1 {
+  padding: 0.8em 0.75em 0.62em;
+  text-align: left;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--theme-ink);
+  background-color: #ffffff;
+}
+
+h1::before {
+  content: "EDITORIAL / FINAL PROOF";
+  display: block;
+  margin-bottom: 1.25em;
+  color: var(--theme-dim);
+  font-size: calc(var(--md-font-size) * 0.58);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.32em;
+}
+
+h2 {
+  padding: 0.38em 0 0.38em;
+  letter-spacing: 0.045em;
+  border-bottom: 1px solid var(--theme-ink);
+}
+
+h2::before {
+  content: "SECTION";
+  display: inline-block;
+  margin-right: 0.75em;
+  padding: 0.18em 0.48em;
+  color: #ffffff;
+  background: var(--theme-ink);
+  font-size: calc(var(--md-font-size) * 0.56);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  vertical-align: 0.18em;
+}
+
+h3 {
+  padding-left: 0.65em;
+  letter-spacing: 0.035em;
+  border-left: 3px double var(--theme-ink);
+}
+
+h4,
+h5,
+h6 {
+  color: #4d4d4d;
+  letter-spacing: 0.06em;
+}
+
+p {
+  text-align: left;
+}
+
+blockquote {
+  padding: 1em 1.25em;
+  border: 0;
+  border-top: 2px solid var(--theme-ink);
+  border-bottom: 1px solid var(--theme-ink);
+  border-radius: 0;
+  background: #fafafa;
+  color: #333333;
+}
+
+blockquote::before {
+  content: "EDITOR'S NOTE";
+  display: block;
+  margin-bottom: 0.75em;
+  color: var(--theme-accent);
+  font-size: calc(var(--md-font-size) * 0.58);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.24em;
+}
+
+blockquote p,
+.markdown-alert p {
+  color: #333333;
+}
+
+pre.code__pre,
+.hljs.code__pre {
+  border: 1px solid var(--theme-ink);
+  border-radius: 0;
+  background: #171717;
+  box-shadow: 0.28em 0.28em 0 #d8d8d8;
+}
+
+table {
+  border-top: 4px solid var(--theme-ink);
+  border-bottom: 2px solid var(--theme-ink);
+}
+
+th {
+  letter-spacing: 0.08em;
+}
+
+td {
+  border-bottom: 1px solid var(--theme-line);
+}
+
+a {
+  border-bottom: 2px solid var(--theme-accent);
+}
+
+strong {
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: var(--theme-accent);
+  text-decoration-thickness: 2px;
+}
+
+em {
+  color: #555555;
+}
+
+figcaption,
+.md-figcaption {
+  padding-top: 0.45em;
+  letter-spacing: 0.08em;
+  border-top: 1px solid var(--theme-line);
+}
+
+img {
+  border: 1px solid #bdbdbd;
+  box-shadow: 0.3em 0.3em 0 #eeeeec;
+}
+
+hr {
+  height: 0.3em;
+  border: 0;
+  background-color: var(--theme-ink);
+}

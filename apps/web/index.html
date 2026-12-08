@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta
+      name="description"
+      content="免费公众号排版编辑器墨笔：用 Markdown 做微信公众号排版，实时预览、{{themeCount}} 套主题，一键复制到后台。也支持 Markdown 转微信公众号图文，不用再逐段调格式。"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, viewport-fit=cover, initial-scale=1.0"
+    />
+    <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171514" media="(prefers-color-scheme: dark)" />
+    <title>公众号排版编辑器，免费在线 Markdown 一键复制｜墨笔</title>
+    <!-- site-meta -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="墨笔" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="公众号排版编辑器，免费在线 Markdown 一键复制｜墨笔" />
+    <meta
+      property="og:description"
+      content="免费公众号排版编辑器墨笔：用 Markdown 做微信公众号排版，实时预览、{{themeCount}} 套主题，一键复制到后台。也支持 Markdown 转微信公众号图文，不用再逐段调格式。"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="公众号排版编辑器，免费在线 Markdown 一键复制｜墨笔" />
+    <meta
+      name="twitter:description"
+      content="免费公众号排版编辑器墨笔：用 Markdown 做微信公众号排版，实时预览、{{themeCount}} 套主题，一键复制到后台。也支持 Markdown 转微信公众号图文，不用再逐段调格式。"
+    />
+    <script>
+      // 启动失败恢复。必须放在 <head> 最前面：构建后模块脚本和预加载链接排在后面，
+      // 其中任何一个小分块没下载下来，编辑器就一直停在启动画面里，用户只能干等 30 秒。
+      // 处理：一分钟内第一次失败自动刷新一次；再失败（或存储不可用）立刻显示「刷新 / 反馈」。
+      ;(function () {
+        var RETRY_KEY = 'MOBI__boot_retry_at'
+        var RETRY_WINDOW_MS = 60000
+        var RETRY_DELAY_MS = 600
+
+        function isBootResource(target, origin) {
+          if (!target || typeof target.tagName !== 'string')
+            return false
+          var tag = target.tagName.toLowerCase()
+          var url = ''
+          if (tag === 'script')
+            url = target.src
+          else if (tag === 'link' && (target.rel === 'modulepreload' || target.rel === 'stylesheet'))
+            url = target.href
+          if (!url)
+            return false
+          try {
+            var parsed = new URL(url, origin)
+            return parsed.origin === origin && parsed.pathname.indexOf('/static/') !== -1
+          }
+          catch (e) {
+            return false
+          }
+        }
+
+        function showFailure() {
+          function run() {
+            var splash = document.getElementById('app-splash')
+            var tip = document.getElementById('app-splash-timeout')
+            if (!splash || !tip || splash.classList.contains('is-leaving'))
+              return
+            splash.classList.add('is-failed')
+            tip.style.display = 'block'
+          }
+          if (document.readyState === 'loading')
+            document.addEventListener('DOMContentLoaded', run)
+          else
+            run()
+        }
+
+        function onError(event, deps) {
+          if (!isBootResource(event && event.target, deps.origin))
+            return 'ignored'
+          try {
+            var last = Number(deps.storage.getItem(RETRY_KEY) || 0)
+            if (!last || deps.now() - last > RETRY_WINDOW_MS) {
+              deps.storage.setItem(RETRY_KEY, String(deps.now()))
+              deps.reload()
+              return 'reload'
+            }
+          }
+          catch (e) {
+            // 存储不可用时不能再刷新：否则可能无限刷新
+          }
+          deps.showFailure()
+          return 'failure'
+        }
+
+        window.__mobiBoot = { onError: onError, showFailure: showFailure }
+
+        // 资源加载失败的 error 不冒泡，只能在捕获阶段接
+        window.addEventListener('error', function (event) {
+          var splash = document.getElementById('app-splash')
+          // 编辑器已经起来（启动画面在淡出或已移除）后，懒加载分块失败不该整页刷新
+          if (document.readyState !== 'loading' && (!splash || splash.classList.contains('is-leaving')))
+            return
+          onError(event, {
+            origin: location.origin,
+            now: function () { return Date.now() },
+            storage: sessionStorage,
+            reload: function () { setTimeout(function () { location.reload() }, RETRY_DELAY_MS) },
+            showFailure: showFailure,
+          })
+        }, true)
+      })()
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "墨笔",
+            "alternateName": ["墨笔编辑器", "公众号排版编辑器墨笔"],
+            "description": "免费公众号排版编辑器：用 Markdown 完成微信公众号排版与 Markdown 转微信公众号，支持实时预览与一键复制。",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "zh-CN",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+            "featureList": [
+              "免费在线公众号排版编辑器",
+              "公众号排版",
+              "微信公众号排版",
+              "公众号 Markdown 排版",
+              "Markdown 转微信公众号",
+              "一键复制到微信公众号后台",
+              "代码高亮与表格",
+              "多套主题实时预览"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "墨笔是什么？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "墨笔是免费的在线公众号排版编辑器：用 Markdown 写稿、选主题实时预览，再一键复制到微信公众号后台。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "什么是公众号排版？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "公众号排版（日常也叫微信公众号排版）是把标题、段落、图片和强调整理成适合手机阅读的样式，再放进微信公众号后台。常见路径有模板拖拽（如秀米、135）与 Markdown 写稿后主题渲染再复制（如墨笔、WeMD、paiban.md、doocs/md）。逐步操作见 微信公众号排版教程。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "什么是公众号排版编辑器？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "公众号排版编辑器用来把文稿整理成适合微信阅读的样式。墨笔走 Markdown 写稿、主题预览与一键复制；秀米、135 等偏模板拖拽。用法见 公众号排版编辑器用法，和模板工具的取舍见 秀米 / 135 替代怎么选。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "怎么选公众号排版编辑器？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "先分清路径：需要模板拖拽、可视化拼版时，壹伴、秀米、135 等更常见；需要 Markdown 写结构、主题预览再一键复制时，墨笔、WeMD、paiban.md、mdnice、doocs/md 等属于同一类。若你主要写长文、要保留 Markdown 源稿，可优先试用 Markdown 类公众号排版编辑器；活动强视觉仍可留在模板工具。用同一篇含标题与图片的短稿在各站预览并粘贴到后台比较最稳妥。用法见 公众号排版编辑器用法，逐步排版见 微信公众号排版教程。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "什么是公众号 Markdown 排版？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "公众号 Markdown 排版指用 Markdown 标出标题、列表、引用和代码结构，再渲染成带主题样式的公众号正文。适合源稿可改、需要换主题或含代码块的长文；在墨笔预览后一键复制即可。逐步说明见 公众号 Markdown 排版。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "什么是 Markdown 转微信公众号？怎么操作？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Markdown 转微信公众号是把 Markdown 源稿解析成结构、套上排版样式，再把富文本贴进公众号正文。在墨笔：导入或粘贴源稿 → 选主题并检查图片 →「复制到公众号」→ 后台粘贴并用手机预览。详见 Markdown 转微信公众号。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "和秀米、135 有什么不同？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "墨笔偏 Markdown 长文与技术向推文，强调源稿可改、主题预览与一键复制；选工具时可看 秀米 / 135 替代怎么选。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      /* 首屏在 JS 之前就要显示，所以配色写字面值，不依赖后面才加载的 CSS 变量 */
+      /* 色值对应界面令牌：desk = --mobi-desk，card = --mobi-surface，ink = --mobi-text，t2 / t3 = --mobi-text-secondary / -tertiary，line = --mobi-line，primary = --mobi-primary；深色是 .dark 下同名令牌（t3 深色取 #988F85）*/
+      .app-splash {
+        --splash-desk: #F1ECE6;
+        --splash-card: #FFFEFC;
+        --splash-ink: #24211E;
+        --splash-t2: #5A534D;
+        --splash-t3: #706861;
+        --splash-line: #E3DFD8;
+        --splash-primary: #BD3F28;
+        --splash-card-shadow:
+          0 50px 40px rgba(0, 0, 0, 0.01), 0 50px 40px rgba(0, 0, 0, 0.02), 0 20px 40px rgba(0, 0, 0, 0.05),
+          0 3px 10px rgba(0, 0, 0, 0.08);
+        --splash-mark-shadow: 0 6px 16px rgba(189, 63, 40, 0.28), 0 2px 4px rgba(189, 63, 40, 0.2);
+
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background-color: var(--splash-desk);
+        color: var(--splash-ink);
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+        transition: opacity 0.42s ease;
+      }
+
+      .app-splash.dark {
+        --splash-desk: #121110;
+        --splash-card: #1E1C1A;
+        --splash-ink: #ECE9E4;
+        --splash-t2: #B4ACA0;
+        --splash-t3: #988F85;
+        --splash-line: #3A342F;
+        --splash-primary: #E36D56;
+        --splash-card-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), 0 3px 10px rgba(0, 0, 0, 0.4);
+        --splash-mark-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+      }
+
+      .app-splash.is-leaving {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .app-splash__mark {
+        flex: none;
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: var(--splash-mark-shadow);
+      }
+
+      .app-splash__mark svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* 一张浮起的稿纸，里面是四条骨架线 */
+      .app-splash__skeleton {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: min(260px, 70vw);
+        padding: 22px 24px;
+        border-radius: 24px;
+        background: var(--splash-card);
+        box-shadow: var(--splash-card-shadow);
+      }
+
+      .app-splash__skeleton span {
+        display: block;
+        height: 12px;
+        border-radius: 6px;
+        background: var(--splash-line);
+      }
+
+      .app-splash__skeleton span:nth-child(1) {
+        width: 70%;
+        height: 20px;
+      }
+
+      .app-splash__skeleton span:nth-child(3) {
+        width: 88%;
+      }
+
+      .app-splash__skeleton span:nth-child(4) {
+        width: 54%;
+      }
+
+      .app-splash__name {
+        font-family: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif;
+        font-size: 19px;
+        font-weight: 600;
+        letter-spacing: 0.32em;
+        text-indent: 0.32em;
+      }
+
+      .app-splash__tagline {
+        margin-top: -8px;
+        font-size: 13px;
+        letter-spacing: 0.02em;
+        color: var(--splash-t2);
+      }
+
+      .app-splash__guide {
+        margin-top: -4px;
+        font-size: 12.5px;
+        color: var(--splash-t2);
+        text-decoration: none;
+      }
+
+      .app-splash__guide:hover {
+        text-decoration: underline;
+      }
+
+      .app-splash__status {
+        position: absolute;
+        bottom: 12%;
+        font-size: 12.5px;
+        color: var(--splash-t3);
+      }
+
+      .app-splash__status::after {
+        content: '';
+        animation: splash-dots 1.6s steps(4, end) infinite;
+      }
+
+      /* 失败提示出来时，把「正在准备编辑器」让出来，免得两段文字叠在一起 */
+      .app-splash.is-failed .app-splash__status {
+        display: none;
+      }
+
+      .app-splash__timeout {
+        position: absolute;
+        bottom: 7%;
+        display: none;
+        max-width: 30em;
+        padding: 0 1.5em;
+        font-size: 12.5px;
+        line-height: 1.7;
+        text-align: center;
+        color: #BD3F28;
+      }
+
+      .app-splash.dark .app-splash__timeout {
+        color: #E36D56;
+      }
+
+      .app-splash__timeout button,
+      .app-splash__timeout a {
+        display: inline-flex;
+        align-items: center;
+        height: 30px;
+        box-sizing: border-box;
+        margin: 8px 6px 0;
+        padding: 0 14px;
+        border: 1px solid currentColor;
+        border-radius: 999px;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .app-splash__timeout button:focus-visible,
+      .app-splash__timeout a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+
+      /* 横屏手机等矮屏：收起标志，失败时再收起骨架，免得内容顶出屏幕 */
+      @media (max-height: 520px) {
+        .app-splash {
+          gap: 12px;
+        }
+
+        .app-splash__mark {
+          display: none;
+        }
+
+        .app-splash.is-failed .app-splash__skeleton {
+          display: none;
+        }
+      }
+
+      @keyframes splash-breathe {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.72;
+          transform: scale(0.955);
+        }
+      }
+
+      @keyframes splash-dots {
+        0% {
+          content: '';
+        }
+        25% {
+          content: '.';
+        }
+        50% {
+          content: '..';
+        }
+        75% {
+          content: '...';
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .app-splash__skeleton span {
+          animation: none;
+        }
+      }
+
+      /* 给不执行 JS 的爬虫看的正文；启动画面盖住它，编辑器挂载后立刻移除，避免闪一下 */
+      .seo-crawl {
+        box-sizing: border-box;
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 3rem;
+        color: #211f1d;
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+        line-height: 1.75;
+      }
+
+      .seo-crawl h1 {
+        margin: 0 0 1rem;
+        font-size: 1.65rem;
+        line-height: 1.35;
+      }
+
+      .seo-crawl h2 {
+        margin: 1.75rem 0 0.75rem;
+        font-size: 1.25rem;
+        line-height: 1.4;
+      }
+
+      .seo-crawl h3 {
+        margin: 1.1rem 0 0.45rem;
+        font-size: 1.05rem;
+        line-height: 1.4;
+      }
+
+      .seo-crawl p {
+        margin: 0 0 1rem;
+      }
+
+      .seo-crawl ul {
+        margin: 0 0 1.25rem;
+        padding-left: 1.25rem;
+      }
+
+      .seo-crawl li {
+        margin-bottom: 0.45rem;
+      }
+
+      .seo-crawl nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem 1.1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .seo-crawl a {
+        color: #285b50;
+      }
+
+      .seo-crawl footer {
+        padding-top: 1rem;
+        border-top: 1px solid #deded6;
+        font-size: 0.85rem;
+        color: #6f6862;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>
+      <h1>公众号排版编辑器墨笔：免费 Markdown 转微信公众号</h1>
+      <p>墨笔是免费的在线公众号排版编辑器，用来做公众号排版、微信公众号排版与公众号 Markdown 排版：左边写 Markdown，右边按贴进公众号之后的样子实时预览，写完一键复制；相对秀米、135 等模板拖拽，更适合源稿可改的长文。Markdown 转微信公众号可按「导入 → 选主题 → 复制 → 手机预览」完成。</p>
+      <ul>
+        <li>公众号排版编辑器：Markdown 写结构，主题预览后一键复制到微信公众号后台</li>
+        <li>{{themeCount}} 套主题，主题色、字体、字号可单独调整</li>
+        <li>板块库、图片排版模板，支持代码块、表格、脚注和 Mermaid 图</li>
+        <li>Chrome / Edge 可把稿子存成本地 Markdown 文件，Safari / Firefox 存在浏览器里</li>
+      </ul>
+      <p><a href="./guide/">查看 Markdown 公众号排版教程</a></p>
+      <p><strong>请开启浏览器的 JavaScript 功能，再打开墨笔编辑器。</strong></p>
+    </noscript>
+    <div id="app"></div>
+
+    <!--
+      爬虫可读正文：放在 #app 与启动画面之外。
+      启动画面 position:fixed 会盖住它；Vue 挂载后 main.ts 会移除，编辑器外观与原先一致。
+    -->
+    <div id="seo-crawl" class="seo-crawl">
+      <h1>公众号排版编辑器墨笔：免费 Markdown 转微信公众号</h1>
+      <p>
+        墨笔是免费的在线公众号排版编辑器：用 Markdown 写稿并完成微信公众号排版。左边写 Markdown，右边按粘贴进公众号后的样子实时预览；写完一键复制，即可把排版好的正文贴进微信公众号后台。
+        无论你是在做公众号 Markdown 排版，还是要把 Markdown 转微信公众号图文，都可以在同一页完成预览、调主题与复制。
+      </p>
+      <p>
+        若你在找免费的微信公众号排版或微信公众号编辑器，墨笔把写作、预览和复制放在同一页，适合长文与技术向推文。
+      </p>
+      <ul>
+        <li>公众号排版编辑器：Markdown 写结构，主题预览后一键复制到微信公众号后台</li>
+        <li>{{themeCount}} 套主题可切换，主题色、字体与字号可调，覆盖常见公众号 Markdown 排版风格</li>
+        <li>一键复制到公众号后台，尽量保留标题、列表、引用、表格与图片结构</li>
+        <li>代码高亮：围栏代码块支持语言标注与语法高亮，适合技术向推文</li>
+        <li>数学公式：支持常见公式写法，在预览里核对后再复制</li>
+        <li>另有图注、板块库与 Mermaid 图等能力，教程里有逐步说明</li>
+      </ul>
+      <h2>常见问题</h2>
+      <h3>墨笔是什么？</h3>
+      <p>墨笔是免费的在线公众号排版编辑器：用 Markdown 写稿、选主题实时预览，再一键复制到微信公众号后台。</p>
+      <h3>什么是公众号排版？</h3>
+      <p>公众号排版（日常也叫微信公众号排版）是把标题、段落、图片和强调整理成适合手机阅读的样式，再放进微信公众号后台。常见路径有模板拖拽（如秀米、135）与 Markdown 写稿后主题渲染再复制（如墨笔、WeMD、paiban.md、doocs/md）。逐步操作见 <a href="./guide/wechat-formatting-tutorial/">微信公众号排版教程</a>。</p>
+      <h3>什么是公众号排版编辑器？</h3>
+      <p>公众号排版编辑器用来把文稿整理成适合微信阅读的样式。墨笔走 Markdown 写稿、主题预览与一键复制；秀米、135 等偏模板拖拽。用法见 <a href="./guide/wechat-markdown-editor/">公众号排版编辑器用法</a>，和模板工具的取舍见 <a href="./guide/xiumi-135-alternative/">秀米 / 135 替代怎么选</a>。</p>
+      <h3>怎么选公众号排版编辑器？</h3>
+      <p>先分清路径：需要模板拖拽、可视化拼版时，壹伴、秀米、135 等更常见；需要 Markdown 写结构、主题预览再一键复制时，墨笔、WeMD、paiban.md、mdnice、doocs/md 等属于同一类。若你主要写长文、要保留 Markdown 源稿，可优先试用 Markdown 类公众号排版编辑器；活动强视觉仍可留在模板工具。用同一篇含标题与图片的短稿在各站预览并粘贴到后台比较最稳妥。用法见 <a href="./guide/wechat-markdown-editor/">公众号排版编辑器用法</a>，逐步排版见 <a href="./guide/wechat-formatting-tutorial/">微信公众号排版教程</a>。</p>
+      <h3>什么是公众号 Markdown 排版？</h3>
+      <p>公众号 Markdown 排版指用 Markdown 标出标题、列表、引用和代码结构，再渲染成带主题样式的公众号正文。适合源稿可改、需要换主题或含代码块的长文；在墨笔预览后一键复制即可。逐步说明见 <a href="./guide/wechat-markdown-editor/">公众号 Markdown 排版</a>。</p>
+      <h3>什么是 Markdown 转微信公众号？怎么操作？</h3>
+      <p>Markdown 转微信公众号是把 Markdown 源稿解析成结构、套上排版样式，再把富文本贴进公众号正文。在墨笔：导入或粘贴源稿 → 选主题并检查图片 →「复制到公众号」→ 后台粘贴并用手机预览。详见 <a href="./guide/markdown-to-wechat/">Markdown 转微信公众号</a>。</p>
+      <h3>和秀米、135 有什么不同？</h3>
+      <p>墨笔偏 Markdown 长文与技术向推文，强调源稿可改、主题预览与一键复制；选工具时可看 <a href="./guide/xiumi-135-alternative/">秀米 / 135 替代怎么选</a>。</p>
+      <nav aria-label="排版教程入口">
+        <a href="./guide/">Markdown 公众号排版教程</a>
+        <a href="./guide/markdown-to-wechat/">Markdown 转微信公众号</a>
+        <a href="./guide/wechat-formatting-tutorial/">微信公众号排版教程</a>
+        <a href="./guide/wechat-markdown-editor/">公众号排版编辑器用法</a>
+        <a href="./guide/wechat-markdown-editor/">公众号 Markdown 排版</a>
+        <a href="./guide/xiumi-135-alternative/">秀米 / 135 替代怎么选</a>
+        <a href="./guide/code-block/">公众号代码块排版</a>
+        <a href="./guide/math-formula/">数学公式排版</a>
+        <a href="./guide/themes/">主题样式说明</a>
+        <a href="./guide/wechat-code-highlight/">公众号代码块高亮</a>
+        <a href="./guide/obsidian-to-wechat/">Obsidian 公众号排版</a>
+        <a href="./guide/wechat-image-upload/">公众号 Markdown 图片</a>
+      </nav>
+      <!-- site-icp -->
+    </div>
+
+    <!-- 放在 #app 外面：Vue 挂载会清空 #app，留在里面就没法做淡出 -->
+    <div class="app-splash" id="app-splash">
+      <div class="app-splash__mark" aria-hidden="true">
+        <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="15" fill="#BD3F28" />
+          <path d="M46 11C46 30.5 37 44 17.5 52.5L13.5 44.5C28 37 34.5 26.5 34.5 11Z" fill="#FAF8F5" />
+        </svg>
+      </div>
+      <div class="app-splash__skeleton" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="app-splash__name">墨笔</div>
+      <p class="app-splash__tagline">为编辑而生</p>
+      <!-- 普通链接：不执行 JS 的爬虫也能从首页找到教程 -->
+      <a class="app-splash__guide" href="./guide/">排版教程</a>
+      <p class="app-splash__status">正在准备编辑器</p>
+      <div class="app-splash__timeout" id="app-splash-timeout">
+        <p>编辑器还没加载完成。请检查网络连接，再试一次；仍无法打开，可以反馈给我们。</p>
+        <button type="button" id="app-splash-reload">刷新</button>
+        <a href="./?feedback=1" target="_blank" rel="noopener noreferrer">反馈</a>
+      </div>
+    </div>
+    <script>
+      const theme = localStorage.getItem('vueuse-color-scheme')
+      if (theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.getElementById('app-splash').classList.add('dark')
+      }
+
+      document.getElementById('app-splash-reload').addEventListener('click', () => location.reload())
+
+      // 兜底：30 秒还没起来也给出「刷新 / 反馈」（分块失败时 <head> 里的脚本会更早触发）
+      setTimeout(() => {
+        if (window.__mobiBoot)
+          window.__mobiBoot.showFailure()
+      }, 30000)
+    </script>
+    <script src="/config.js"></script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

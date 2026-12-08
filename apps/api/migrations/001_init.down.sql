@@ -1,0 +1,9 @@
+drop table if exists restore_attempts;
+drop table if exists settings;
+drop table if exists global_counters;
+drop table if exists ip_counters;
+drop table if exists upload_counters;
+drop table if exists assets;
+drop table if exists sessions;
+drop table if exists user_identities;
+drop table if exists users;

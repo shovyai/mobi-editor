@@ -1,0 +1,230 @@
+@import 'tailwindcss';
+@config '../../tailwind.config.cjs';
+@import './tokens.css';
+
+/*
+ * Tailwind 的 transition / transition-colors 等类没写时长和曲线时，用的是它自带的 150ms 和
+ * 它自己的默认曲线。改成指向动效令牌，免得工具类悄悄绕开 motion.css。
+ */
+:root {
+  --default-transition-duration: var(--mobi-dur-fast);
+  --default-transition-timing-function: var(--mobi-ease-standard);
+}
+
+/*
+ * tailwindcss-animate 的 animate-in / animate-out 只写了动画名和时长，没写曲线，浏览器会用默认 ease。
+ * 放在 base 层：没有 ease-* 类时用标准曲线，写了 ease-* 的元素仍以工具类为准。
+ */
+@layer base {
+  .animate-in,
+  .animate-out,
+  [class*='animate-in'],
+  [class*='animate-out'] {
+    animation-timing-function: var(--mobi-ease-standard);
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+button:focus-visible,
+a:focus-visible,
+[role="tab"]:focus-visible,
+[role="menuitem"]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--mobi-primary-text);
+  outline-offset: 2px;
+}
+
+/*
+ * 墨笔的界面配色：纸、墨、朱砂。
+ *
+ * 只管编辑器外壳，不碰预览里的文章 —— 文章的样子由主题 CSS 决定，
+ * `--blockquote-background` 是唯一的例外，它会被复制链路换成实色带进公众号，所以保持原值。
+ */
+@layer base {
+  :root {
+    /*
+     * 中性色是一条只变明度的纸色带：色相锁死 38，饱和度按明度反推。
+     *
+     * HSL 的饱和度不等于看上去的鲜艳度 —— 越接近纯白，同一个 S 值算出来的色差越小。
+     * 所以卡片写 34% 时反而被洗成中性白，贴在暖纸上像另一种材质。
+     * 下面每一档的 S 都是拿目标色差除以 (1 - |2L-1|) 反推的，为的是让整条色带暖得一样多。
+     */
+
+    /* 纸：暖白，长时间盯着比纯白舒服 */
+    --background: 38 30% 97%;
+    /* 墨：偏暖的黑，避免和纸底形成生硬对比 */
+    --foreground: 24 9% 13%;
+
+    /* 卡片只比纸亮一档。S 拉到 60 才能在这个明度上保住和纸一样的暖度 */
+    --card: 38 60% 98.5%;
+    --card-foreground: 24 9% 13%;
+
+    --popover: 38 60% 98.5%;
+    --popover-foreground: 24 9% 13%;
+
+    /* 朱砂：主按钮与聚焦环，全局只此一处高饱和 */
+    --primary: 9 65% 45%;
+    --primary-foreground: 38 30% 97%;
+
+    --secondary: 38 21% 93%;
+    --secondary-foreground: 24 9% 20%;
+
+    --muted: 38 24% 94.5%;
+    --muted-foreground: 28 7% 42%;
+
+    --accent: 38 19% 91%;
+    --accent-foreground: 24 9% 16%;
+
+    /* 比朱砂更冷更深，免得两种红在界面里打架 */
+    --destructive: 358 62% 46%;
+    --destructive-foreground: 38 30% 97%;
+
+    --border: 38 17% 87%;
+    --input: 38 17% 87%;
+    --ring: 9 65% 45%;
+
+    /*
+     * 控件圆角跟着面板走。面板是 18–28px 的软圆角，控件做成方角会和容器打架。
+     * 让界面不像组件库出厂样的是别的东西——细线代替灰色填充块、下划线代替胶囊页签，
+     * 跟圆角没关系。
+     */
+    --radius: 0.5rem;
+
+    --blockquote-background: #f7f7f7;
+  }
+
+  .dark {
+    /* 墨夜：带一点暖，纯黑会让朱砂显得发脏 */
+    --background: 26 8% 9%;
+    --foreground: 38 18% 91%;
+
+    --card: 26 8% 11%;
+    --card-foreground: 38 18% 91%;
+
+    --popover: 26 8% 11%;
+    --popover-foreground: 38 18% 91%;
+
+    /* 暗底上朱砂要提亮才够醒目 */
+    --primary: 9 62% 53%;
+    --primary-foreground: 26 8% 9%;
+
+    --secondary: 26 7% 17%;
+    --secondary-foreground: 38 18% 91%;
+
+    --muted: 26 7% 16%;
+    --muted-foreground: 35 10% 62%;
+
+    --accent: 26 7% 20%;
+    --accent-foreground: 38 18% 91%;
+
+    --destructive: 358 55% 42%;
+    --destructive-foreground: 38 18% 91%;
+
+    --border: 26 7% 20%;
+    --input: 26 7% 20%;
+    --ring: 9 62% 53%;
+
+    --blockquote-background: #212121;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /*
+   * 样式面板只保留两级底色：纸和卡片。
+   *
+   * 之前是「纸 → 面板底 → 卡片 → 卡片内的盒子」四层米白，每层只差一两个色阶，
+   * 叠在一起既分不出层级，又让整屏看着脏。层级改由描边和标题下的通栏细线来交代。
+   */
+  .style-panel {
+    background: transparent;
+  }
+
+  /*
+   * 常驻块和折叠组在面板里是同级的，共用一种材质。
+   * 折叠组原先写的是 bg-background/80，面板底色去掉后它就和纸融成一片，
+   * 于是同一页里出现「白卡片」和「看不见的行」两种东西。
+   */
+  .style-card,
+  .style-group-card {
+    background: hsl(var(--card));
+  }
+
+  .style-card {
+    padding: 1rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: 1rem;
+    box-shadow: none;
+  }
+
+  /* 标题压一道通栏细线，像版面上的栏目分隔，而不是给每块加一枚圆头色标 */
+  .style-card h2 {
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid hsl(var(--border));
+  }
+
+  /* 深色下反过来：面板保持最暗，卡片提亮才浮得起来 */
+  .dark .style-panel {
+    background: transparent;
+  }
+
+  .dark .style-card,
+  .dark .style-group-card {
+    background: hsl(var(--muted) / 0.55);
+    box-shadow: none;
+  }
+
+  /* 从预览点过来时闪一下，指明「你要找的设置在这」 */
+  .style-group-card {
+    transition:
+      border-color var(--mobi-dur-base) var(--mobi-ease-standard),
+      box-shadow var(--mobi-dur-base) var(--mobi-ease-standard);
+  }
+
+  .style-group-card.is-focused {
+    border-color: hsl(var(--primary) / 0.65);
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.16);
+  }
+}
+
+/* 图标统一描边 1.75，和画稿一致 */
+svg.lucide {
+  stroke-width: 1.75;
+}
+
+/*
+ * 嵌入 Obsidian（use-obsidian-embed.ts 给 html 加 obsidian-embed）时不用 backdrop-filter。
+ * 半透明窗口下，跨进程 iframe 里的 backdrop-filter 会让宿主左侧栏的悬停底色残留、整窗闪烁，
+ * 逐帧分析录屏：在真墨笔页上去掉所有 backdrop-filter 后立刻恢复。面板底色本来有 94% 到 98% 的不透明度，预计对外观影响很小。
+ */
+html.obsidian-embed *,
+html.obsidian-embed *::before,
+html.obsidian-embed *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}

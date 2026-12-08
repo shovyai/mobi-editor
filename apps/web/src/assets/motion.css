@@ -1,0 +1,28 @@
+/*
+ * 动效令牌：全站唯一的时长和曲线来源，深浅色共用。
+ * CSS 直接用 var(--mobi-dur-*) / var(--mobi-ease-*)；WAAPI 的 easing 和 duration 不认 var()，
+ * 所以 utils/motion-tokens.ts 用 ?raw 读这个文件、解析出同一组数值。改数值只改这里。
+ * tests/motion-tokens.test.ts 守住两边一致，scripts/lint-ui-tokens.mjs 禁止在别处写死毫秒和默认 ease。
+ */
+
+:root {
+  /* 按下反馈 */
+  --mobi-dur-instant: 80ms;
+  /* 悬停、颜色、小控件 */
+  --mobi-dur-fast: 150ms;
+  /* 面板、抽屉、内容入场 */
+  --mobi-dur-base: 220ms;
+  /* 退出：比入场快一点 */
+  --mobi-dur-exit: 180ms;
+  /* 需要被看见的变化：滑块、进度、较大位移 */
+  --mobi-dur-emphasis: 320ms;
+  /* 长时环境动画：呼吸点、同步高亮 */
+  --mobi-dur-loop: 2400ms;
+  /* 转圈（匀速，配 linear） */
+  --mobi-dur-spin: 900ms;
+
+  --mobi-ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --mobi-ease-emphasis: cubic-bezier(.3, 0, 0, 1);
+  --mobi-ease-exit: cubic-bezier(.4, 0, 1, 1);
+  --mobi-ease-seal: cubic-bezier(.3, 1.4, .5, 1);
+}

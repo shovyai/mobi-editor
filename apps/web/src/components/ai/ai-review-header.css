@@ -1,0 +1,199 @@
+/*
+ * AI 改写头部（桌面，编辑区卡片顶部）。一行：并排 / 行内、统计、只看改动、上一处 / 下一处、⋯、全部还原、全部保留。
+ * 卡片窄了就换行，不横向滚。出现 / 收起的动画由 AiReviewHeader 里的 WAAPI 负责（参数见 utils/ai/ai-motion.ts），
+ * 这里只写静态样式，时长和曲线只用令牌。
+ */
+.ai-review {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--mobi-line);
+  color: var(--mobi-text);
+  font-size: var(--mobi-fs-sm);
+}
+
+/* 分段控件：选中态由 v-sliding-thumb 的滑块承担 */
+.ai-review__seg {
+  display: inline-flex;
+  flex: none;
+  padding: 2px;
+  border-radius: var(--mobi-radius-ctl);
+  background: var(--mobi-field);
+}
+
+.ai-review__seg button {
+  height: 28px;
+  min-width: 52px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--mobi-radius-md);
+  background: transparent;
+  color: var(--mobi-text-secondary);
+  font-size: var(--mobi-fs-sm);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--mobi-dur-fast) var(--mobi-ease-standard);
+}
+
+.ai-review__seg button:hover {
+  color: var(--mobi-text);
+}
+
+.ai-review__seg button.is-on {
+  background: var(--mobi-surface-raised);
+  color: var(--mobi-text);
+  box-shadow: var(--mobi-elev-soft);
+}
+
+.ai-review__seg button:focus-visible {
+  outline: 2px solid var(--mobi-primary);
+  outline-offset: 1px;
+}
+
+.ai-review__stat {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.ai-review__stat b {
+  font-size: var(--mobi-fs-md);
+  font-weight: 600;
+}
+
+.ai-review__stat span {
+  color: var(--mobi-text-tertiary);
+  font-size: var(--mobi-fs-xs);
+}
+
+.ai-review__only {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px;
+  border-radius: var(--mobi-radius-full);
+  color: var(--mobi-text-secondary);
+  font-size: var(--mobi-fs-xs);
+  white-space: nowrap;
+}
+
+.ai-review__track {
+  position: relative;
+  width: 28px;
+  height: 16px;
+  border-radius: var(--mobi-radius-full);
+  background: var(--mobi-line-strong);
+  transition: background-color var(--mobi-dur-fast) var(--mobi-ease-standard);
+}
+
+.ai-review__track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--mobi-surface-raised);
+  transition: transform var(--mobi-dur-fast) var(--mobi-ease-standard);
+}
+
+.ai-review__only[aria-checked='true'] .ai-review__track {
+  background: var(--mobi-ink-solid);
+}
+
+.ai-review__only[aria-checked='true'] .ai-review__track::after {
+  transform: translateX(12px);
+}
+
+.ai-review__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.ai-review__pos {
+  min-width: 52px;
+  color: var(--mobi-text-secondary);
+  font-size: var(--mobi-fs-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.ai-review__icon {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--mobi-radius-ctl);
+  background: var(--mobi-field);
+  color: var(--mobi-text);
+  transition: background-color var(--mobi-dur-fast) var(--mobi-ease-standard);
+}
+
+.ai-review__icon:hover:not(:disabled) {
+  background: var(--mobi-fill-selected);
+}
+
+.ai-review__btn {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--mobi-radius-full);
+  background: var(--mobi-field);
+  color: var(--mobi-text);
+  font-size: var(--mobi-fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--mobi-dur-fast) var(--mobi-ease-standard);
+}
+
+.ai-review__btn:hover:not(:disabled) {
+  background: var(--mobi-fill-selected);
+}
+
+.ai-review__primary {
+  background: var(--mobi-primary-fill);
+  color: var(--mobi-text-on-primary);
+  box-shadow: var(--mobi-elev-fab);
+}
+
+.ai-review__primary:hover:not(:disabled) {
+  background: var(--mobi-primary-press);
+}
+
+.ai-review__icon:focus-visible,
+.ai-review__btn:focus-visible,
+.ai-review__only:focus-visible {
+  outline: 2px solid var(--mobi-primary);
+  outline-offset: 1px;
+}
+
+.ai-review__icon:disabled,
+.ai-review__btn:disabled {
+  opacity: 0.5;
+}
+
+/* 卡片不够宽时，先把分类统计收掉，免得「全部保留」掉到第二行 */
+@container (max-width: 879px) {
+  .ai-review__detail {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-review__seg button,
+  .ai-review__track,
+  .ai-review__track::after,
+  .ai-review__icon,
+  .ai-review__btn {
+    transition-duration: 1ms;
+  }
+}

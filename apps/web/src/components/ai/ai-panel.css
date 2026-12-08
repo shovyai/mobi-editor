@@ -1,0 +1,318 @@
+/*
+ * AI 改写设置面板：外壳、标题、输入框沿用 ai-dialog.css（和站内面板同一套），
+ * 这里只管面板自己的内容：分段控件（滑块由 v-sliding-thumb 接管选中态）、风格小卡片、勾选项。
+ * 选中态和对勾用朱砂，和主题卡一致；动效全部引用令牌，只动 opacity / transform / 颜色。
+ */
+.ai-panel {
+  font-size: var(--mobi-fs-sm);
+}
+
+.ai-panel__lead {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 滚动区：内边距给焦点轮廓留位置，不然会被 overflow 裁掉 */
+.ai-panel__body {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  gap: 20px;
+  margin: -4px;
+  overflow: auto;
+  padding: 4px;
+}
+
+.ai-group {
+  display: grid;
+  gap: 10px;
+}
+
+.ai-group__note {
+  color: var(--mobi-text-secondary);
+  font-size: var(--mobi-fs-sm);
+  line-height: 1.65;
+}
+
+.ai-group.is-muted {
+  opacity: 0.5;
+}
+
+/* 力度和篇幅各只有三项，宽屏并排放，少滚一屏 */
+.ai-pair {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 560px) {
+  .ai-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* 分段控件：和素材页的 ComponentKindSwitch 同一套，field 底 + 浮起的白色滑块 */
+.ai-seg {
+  display: inline-flex;
+  align-self: flex-start;
+  justify-self: start;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--mobi-radius-ctl);
+  background: var(--mobi-field);
+}
+
+.ai-seg > .sliding-thumb--segment {
+  border-radius: 9px;
+  background: var(--mobi-surface);
+  box-shadow: var(--mobi-elev-soft);
+}
+
+.ai-seg button {
+  height: 28px;
+  min-width: 56px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--mobi-text-secondary);
+  font-size: var(--mobi-fs-sm);
+  cursor: pointer;
+  transition: color var(--mobi-dur-fast) var(--mobi-ease-standard);
+}
+
+.ai-seg button:hover:not(:disabled) {
+  color: var(--mobi-text);
+}
+
+.ai-seg button.is-on {
+  color: var(--mobi-text);
+}
+
+.ai-seg button:disabled {
+  cursor: not-allowed;
+}
+
+.ai-seg button.is-on:disabled {
+  color: var(--mobi-text);
+  opacity: 0.7;
+}
+
+.ai-seg button:focus-visible,
+.ai-preset:focus-visible,
+.ai-link:focus-visible {
+  outline: 2px solid var(--mobi-primary);
+  outline-offset: 2px;
+}
+
+/* 勾选项：自绘 16px 方框，选中是朱砂底 + 白色对勾 */
+.ai-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.ai-check input {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 3px;
+  border-radius: 5px;
+  background: var(--mobi-field);
+  box-shadow: inset 0 0 0 1px var(--mobi-line-strong);
+  cursor: pointer;
+  appearance: none;
+  transition: background-color var(--mobi-dur-fast) var(--mobi-ease-standard);
+}
+
+.ai-check input:checked {
+  background: var(--mobi-primary-fill);
+  box-shadow: none;
+}
+
+.ai-check input:checked::after {
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--mobi-text-on-primary);
+  border-width: 0 2px 2px 0;
+  content: '';
+  transform: rotate(45deg);
+}
+
+.ai-check input:focus-visible {
+  outline: 2px solid var(--mobi-primary);
+  outline-offset: 2px;
+}
+
+.ai-check small {
+  display: block;
+  color: var(--mobi-text-secondary);
+  font-size: var(--mobi-fs-xs);
+}
+
+/* 风格：两列小卡片，field 底无描边；选中是朱砂 2px 轮廓 + 右上角对勾，和排版页主题卡同一手势 */
+.ai-presets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ai-preset {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: var(--mobi-radius-card);
+  background: var(--mobi-field);
+  color: var(--mobi-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--mobi-dur-fast) var(--mobi-ease-standard);
+}
+
+.ai-preset:hover:not(.is-on) {
+  background: var(--mobi-fill-selected);
+}
+
+/* 轮廓画在伪元素上，只动 opacity，不用过渡 box-shadow */
+.ai-preset::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px var(--mobi-primary);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--mobi-dur-fast) var(--mobi-ease-standard);
+}
+
+.ai-preset.is-on::after {
+  opacity: 1;
+}
+
+.ai-preset:disabled {
+  cursor: default;
+}
+
+.ai-preset__name {
+  padding-right: 24px;
+  font-size: var(--mobi-fs-sm);
+  font-weight: 600;
+}
+
+.ai-preset__badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mobi-primary-fill);
+  color: var(--mobi-text-on-primary);
+  transform: scale(0);
+  transition: transform var(--mobi-dur-emphasis) var(--mobi-ease-seal);
+}
+
+.ai-preset.is-on .ai-preset__badge {
+  transform: scale(1);
+}
+
+.ai-preset__sum {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--mobi-text-secondary);
+  font-size: var(--mobi-fs-sm);
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.ai-link {
+  justify-self: start;
+  padding: 2px 0;
+  border: 0;
+  border-radius: var(--mobi-radius-xs);
+  background: transparent;
+  color: var(--mobi-text-secondary);
+  font-size: var(--mobi-fs-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ai-link:hover {
+  color: var(--mobi-text);
+}
+
+.ai-alert {
+  padding: 8px 12px;
+  border-radius: var(--mobi-radius-ctl);
+  background: var(--mobi-tint-blush);
+  color: var(--mobi-tint-blush-ink);
+  font-size: var(--mobi-fs-sm);
+  line-height: 1.6;
+}
+
+.ai-notice {
+  color: var(--mobi-text-secondary);
+  font-size: var(--mobi-fs-sm);
+}
+
+.ai-panel__send {
+  color: var(--mobi-text-secondary);
+  font-size: var(--mobi-fs-sm);
+}
+
+.ai-panel__send button {
+  color: var(--mobi-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ai-panel__progress-text {
+  color: var(--mobi-text-secondary);
+  font-size: var(--mobi-fs-sm);
+}
+
+/* 生成中的细进度条：只动 transform: scaleX，宽度不变，朱砂 */
+.ai-progress {
+  height: 2px;
+  overflow: hidden;
+  border-radius: var(--mobi-radius-full);
+  background: var(--mobi-line);
+}
+
+.ai-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--mobi-primary-fill);
+  transform-origin: left center;
+  transition: transform var(--mobi-dur-emphasis) var(--mobi-ease-emphasis);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-seg button,
+  .ai-preset,
+  .ai-preset::after,
+  .ai-preset__badge,
+  .ai-check input {
+    transition-duration: 1ms;
+  }
+
+  .ai-progress span {
+    transition: none;
+  }
+}

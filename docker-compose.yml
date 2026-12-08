@@ -1,0 +1,23 @@
+name: mobi
+
+services:
+  mobi:
+    image: mobi-local
+    build: .
+    depends_on:
+      data-permissions:
+        condition: service_completed_successfully
+    ports:
+      - '8080:8080'
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+
+  # A Linux Docker daemon can create a missing bind directory with root ownership.
+  data-permissions:
+    image: mobi-local
+    pull_policy: never
+    user: '0:0'
+    entrypoint: [sh, -c, "su -s /bin/sh node -c 'test -w /data' || chown node:node /data"]
+    volumes:
+      - ./data:/data

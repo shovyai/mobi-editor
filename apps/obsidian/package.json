@@ -1,0 +1,28 @@
+{
+  "name": "@mobi/obsidian",
+  "type": "module",
+  "version": "0.1.1",
+  "private": true,
+  "description": "墨笔的 Obsidian 入口插件",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:release": "MOBI_OBSIDIAN_RELEASE=1 node scripts/build.mjs",
+    "package:standalone": "node scripts/package-standalone.mjs",
+    "build:offline": "node scripts/build-offline.mjs",
+    "type-check": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint -c eslint.config.mjs .",
+    "export:public": "node scripts/export-public.mjs"
+  },
+  "dependencies": {
+    "@mobi/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "esbuild": "^0.25.12",
+    "eslint": "^10.8.1",
+    "eslint-plugin-obsidianmd": "^0.4.2",
+    "obsidian": "^1.14.4",
+    "typescript": "~5.9.3"
+  }
+}

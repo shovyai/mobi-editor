@@ -1,0 +1,40 @@
+import type { BuiltinTemplate } from '../types'
+
+export const hiring: BuiltinTemplate = {
+  id: `industry-hiring`,
+  name: `招聘职场`,
+  group: `industry`,
+  tags: [`招聘`, `职场`, `岗位`, `团队`],
+  themeId: `brief`,
+  summary: `一个岗位的招聘文章：公司介绍、岗位职责、任职要求、薪酬福利、投递方式`,
+  parts: [
+    `# 【公司名称】招聘【岗位名称】：【一句话亮点】`,
+    `> 【一句话钩子：这个岗位能让候选人做什么、学到什么？】`,
+    { block: `heading-cut-corner`, state: { title: `我们是谁`, subtitle: `公司一句话` } },
+    `【公司名称】成立于【年份】，主要做【业务或产品】，目前团队约【人数】人，办公地点在【城市与区域】。\n\n【一句话说明团队氛围或近期进展，只写可核实的信息】。`,
+    { block: `heading-cut-corner`, state: { title: `岗位职责`, subtitle: `你会负责什么` } },
+    `**岗位**：【岗位名称】　**地点**：【工作城市】　**人数**：【招聘人数】\n\n1. 【职责一】\n2. 【职责二】\n3. 【职责三】`,
+    { block: `heading-cut-corner`, state: { title: `任职要求`, subtitle: `我们希望你具备` } },
+    {
+      block: `list-clear-check`,
+      state: {
+        item1: `【基本要求一，如专业、经验年限】`,
+        item1Desc: `【补充说明】`,
+        item2: `【能力要求二】`,
+        item2Desc: `【补充说明】`,
+        item3: `【能力要求三】`,
+        item3Desc: `【补充说明】`,
+        item4: `【加分项】`,
+        item4Desc: `【补充说明】`,
+        item5: ``,
+        item6: ``,
+      },
+    },
+    { block: `heading-cut-corner`, state: { title: `薪酬福利`, subtitle: `我们提供什么` } },
+    `**薪资范围**：【薪资区间，请与实际招聘信息一致】。\n\n**福利保障**：【社保公积金、补贴、假期、培训等，以公司实际政策为准】。\n\n**工作时间**：【上下班时间、是否弹性、休假安排】。`,
+    { block: `heading-cut-corner`, state: { title: `投递方式`, subtitle: `三步加入我们` } },
+    `投递简历至【邮箱或投递渠道】，邮件标题请注明「应聘岗位 + 姓名」。\n\n流程：【简历筛选】→【面试轮次】→【录用沟通】，预计【周期】内给出回复。`,
+    { block: `card-contact-mark`, state: { title: `【公司名称】招聘组`, subtitle: `【联系人及职务】`, meta: `【可联系的时间段】`, linkUrl: `` } },
+    { block: `interactive-contact-line`, state: { title: `有疑问，欢迎先聊聊`, subtitle: `【咨询方式的补充说明，如回复时间】`, contact: `【微信号、邮箱或电话】` } },
+  ],
+}

@@ -1,0 +1,155 @@
+/* 研究论文：档案蓝、校样纸与出版物校准标记。 */
+
+section,
+container {
+  --theme-accent: var(--md-primary-color);
+  --theme-ink: #000000;
+  --theme-body: #333333;
+  --theme-dim: #666666;
+  --theme-line: #999999;
+  --theme-surface: #f7f7f7;
+  --theme-paper: #ffffff;
+  --theme-panel: #fbfbfa;
+
+  --sk-space: 1;
+  --sk-h1-scale: 1.62;
+  --sk-h2-scale: 1.38;
+  --sk-h3-scale: 1.25;
+  --sk-h4-scale: 1.08;
+  --sk-h1-lead: 1.88;
+  --sk-h1-trail: 0.94;
+  --sk-h2-lead: 1.88;
+  --sk-h2-trail: 0.94;
+  --sk-h1-weight: 700;
+  --sk-h1-leading: 1.32;
+  --sk-h2-weight: 700;
+  --sk-h2-color: color-mix(in srgb, var(--theme-accent) 42%, #000);
+  --sk-h3-weight: 700;
+  --sk-radius: 0px;
+  --sk-body-leading: 1.75;
+  --sk-para-gap: 0;
+  --sk-list-indent: 1.7em;
+  --sk-marker-color: #5a5a5a;
+  --sk-code-radius: 0px;
+  --sk-code-color: #000;
+  --sk-code-surface: transparent;
+  --sk-cell-pad: 0.72em 0.84em;
+  --sk-table-head-line: #000;
+  --sk-table-zebra: #f6f6f6;
+  --sk-link-color: color-mix(in srgb, var(--theme-accent) 52%, #000);
+  --sk-em-color: #2b2b2b;
+  --sk-hr-color: color-mix(in srgb, var(--theme-accent) 42%, #000);
+
+  background-color: var(--theme-paper);
+  padding: 1.1em 1.35em 1.4em;
+  border-top: 2px solid #111;
+  border-bottom: 2px solid #111;
+}
+
+h1 {
+  padding: 1em 0.7em 0.8em;
+  text-align: left;
+  text-transform: uppercase;
+  border: 1px solid #aeb8c7;
+  background-color: #fbfbfa;
+}
+
+h1::before {
+  content: "WORKING PAPER";
+  display: block;
+  margin-bottom: 1.4em;
+  color: #8c8c8c;
+  font-size: calc(var(--md-font-size) * 0.6);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.3em;
+}
+
+h2 {
+  padding: 0.5em 0.65em 0.45em;
+  border-bottom: 1px solid color-mix(in srgb, var(--theme-accent) 30%, var(--theme-line));
+  background-color: #fafafa;
+}
+
+h2::before {
+  content: "§";
+  margin-right: 0.45em;
+  color: var(--theme-accent);
+  font-weight: 700;
+}
+
+h4,
+h5,
+h6 {
+  color: #000;
+  font-weight: 700;
+}
+
+p {
+  margin-bottom: 0;
+  text-align: justify;
+  text-indent: 2em;
+}
+
+li {
+  text-align: justify;
+}
+
+.markdown-alert p,
+li p,
+th p,
+td p,
+figcaption p,
+.md-figcaption p {
+  text-indent: 0;
+}
+
+blockquote {
+  padding: 1em 1.5em;
+  border: 1px solid #c7ccd4;
+  border-left: 2px solid #c8c8c8;
+  border-radius: 0;
+  background-color: #fbfbfa;
+  color: #4d4d4d;
+}
+
+blockquote p {
+  color: #4d4d4d;
+  text-indent: 0;
+}
+
+pre.code__pre,
+.hljs.code__pre {
+  border-color: #e2e2e2;
+  background: #f7f7f7;
+}
+
+code {
+  padding: 0.1em 0.2em;
+}
+
+table {
+  border-top: 2px solid #000;
+  border-bottom: 2px solid #000;
+}
+
+td {
+  border-bottom: 1px solid #000;
+}
+
+a {
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+}
+
+img {
+  border: 1px solid #cfcfcf;
+  box-shadow: none;
+}
+
+figcaption,
+.md-figcaption {
+  color: #666;
+}

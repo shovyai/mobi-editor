@@ -1,0 +1,67 @@
+/*
+ * 滑动滑块：分段控件和标签栏的「选中态」是一块会滑过去的滑块，而不是各按钮自己换底色。
+ * 滑块由 sliding-thumb 指令插入，位置由指令用 offset* 量出来写进 transform / width / height。
+ */
+
+.has-thumb {
+  position: relative;
+}
+
+.has-thumb > .sliding-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.has-thumb > .sliding-thumb.is-visible {
+  opacity: 1;
+}
+
+/* 第一次量好位置之前不开过渡，免得打开页面时滑块从 0 滑进来 */
+.has-thumb > .sliding-thumb.is-ready {
+  transition:
+    transform var(--mobi-dur-emphasis) var(--mobi-ease-emphasis),
+    width var(--mobi-dur-emphasis) var(--mobi-ease-emphasis),
+    height var(--mobi-dur-emphasis) var(--mobi-ease-emphasis),
+    opacity var(--mobi-dur-fast) linear;
+}
+
+.has-thumb > :not(.sliding-thumb) {
+  position: relative;
+  z-index: 1;
+}
+
+.sliding-thumb--segment {
+  border-radius: 6px;
+  background: var(--mobi-surface-raised);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+
+.sliding-thumb--underline {
+  border-radius: 1px;
+  background: var(--mobi-ink-solid);
+}
+
+/* 滑块接管选中态的外观：按钮自己的选中底色 / 下划线让出来，只留文字颜色和字重 */
+.has-thumb--segment > .is-on,
+.has-thumb--segment > [aria-pressed='true'] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.has-thumb--underline > [data-active='true'],
+.has-thumb--underline > [aria-selected='true'] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-thumb > .sliding-thumb.is-ready {
+    transition: none;
+  }
+}

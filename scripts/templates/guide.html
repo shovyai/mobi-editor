@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  {{siteMeta}}
+  <link rel="icon" type="image/x-icon" href="{{editor}}favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="{{editor}}logo.svg">
+  <link rel="apple-touch-icon" href="{{editor}}apple-touch-icon.png">
+  <meta property="og:type" content="{{ogType}}">
+  <meta property="og:site_name" content="墨笔">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <script type="application/ld+json">{{jsonLd}}</script>
+  <style>{{css}}</style>
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到正文</a>
+  <header><a class="brand" href="{{editor}}"><svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#BD3F28"/><path d="M46 11C46 30.5 37 44 17.5 52.5L13.5 44.5C28 37 34.5 26.5 34.5 11Z" fill="#FAF8F5"/></svg>墨笔</a><nav aria-label="教程导航"><a data-guide-home href="{{home}}">排版教程目录</a></nav></header>
+  <main id="content"><article><h1>{{heading}}</h1>{{body}}</article>
+    <aside class="cta"><p>打开墨笔，把示例放进编辑区，再看预览。</p><a data-editor-cta href="{{editor}}">打开墨笔编辑器</a></aside>
+  </main>
+  <footer><a href="{{home}}">全部排版教程</a><span>粘贴后请在公众号后台和手机预览中检查。</span>{{icp}}</footer>
+</body>
+</html>

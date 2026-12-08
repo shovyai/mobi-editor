@@ -1,0 +1,130 @@
+@nightCodeMirrorColor: #191919;
+@nightActiveCodeMirrorColor: gray;
+@nightFontColor: gray;
+@nightLinkColor: #8e9eb9;
+@nightLinkTextColor: #84868b;
+@nightLineColor: #84868b;
+
+.dark {
+  .container {
+    // CodeMirror v6 兼容
+    .cm-editor,
+    .CodeMirror-wrap {
+      background-color: @nightCodeMirrorColor;
+    }
+
+    .output_night {
+      /*
+       * 只把纸张四周的「桌面」调暗，纸本身不跟着反色。
+       * 文章的文字色来自主题 CSS，不会随深色模式变亮，纸一暗就成了深字压深底；
+       * 何况预览是发布前的样张，公众号里就是白底。
+       */
+      .preview {
+        box-shadow: 0 0 70px rgba(0, 0, 0, 0.55);
+      }
+
+      .preview-wrapper {
+        background-color: @nightCodeMirrorColor;
+        box-shadow: inset 0 0 0 1px rgba(233, 231, 231, 0.102);
+      }
+
+      .code-snippet__fix {
+        background-color: rgb(238, 238, 238);
+      }
+    }
+
+    ::-webkit-scrollbar {
+      background-color: @nightCodeMirrorColor;
+    }
+  }
+}
+
+// CodeMirror v5 兼容样式
+.CodeMirror {
+  padding-bottom: 0;
+  height: 100% !important;
+  font-size: var(--mobi-fs-md);
+  font-family: Consolas, 'Courier New', monospace !important;
+}
+
+.CodeMirror-vscrollbar:focus {
+  outline: none;
+}
+
+.CodeMirror-vscrollbar {
+  width: 0px;
+  height: 0px;
+}
+
+.CodeMirror-wrap {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  box-sizing: border-box;
+}
+
+// CodeMirror v6 样式
+.cm-editor {
+  height: 100% !important;
+  font-size: var(--mobi-fs-md);
+  font-family: Consolas, 'Courier New', monospace !important;
+
+  .cm-scroller {
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+
+    // 只隐藏 x 方向的滚动条
+    &::-webkit-scrollbar:horizontal {
+      display: none; /* Chrome/Safari/Webkit - 横向滚动条 */
+    }
+  }
+
+  .cm-content {
+    padding-bottom: 20px;
+  }
+
+  &.cm-focused {
+    outline: none;
+  }
+}
+
+.codemirror-container {
+  height: 100%;
+  width: 100%;
+
+  .cm-scroller {
+    padding: 10px;
+  }
+}
+
+.cm-em {
+  font-style: normal;
+}
+
+.cm-comment {
+  font-style: normal !important;
+}
+
+// CodeMirror v6 折叠装订线样式
+.cm-foldGutter {
+  .cm-gutterElement {
+    cursor: pointer;
+    color: #aaa;
+    line-height: inherit;
+
+    &:hover {
+      color: #555;
+    }
+  }
+}
+
+.dark {
+  .cm-foldGutter {
+    .cm-gutterElement {
+      color: #666;
+
+      &:hover {
+        color: #bbb;
+      }
+    }
+  }
+}

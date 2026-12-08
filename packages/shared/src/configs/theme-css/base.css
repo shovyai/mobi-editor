@@ -1,0 +1,626 @@
+/**
+ * MD 基础主题样式
+ * 负责所有主题共享的 Markdown 基础表现，具体视觉由各主题单独定义。
+ */
+
+#output section,
+#output container {
+  font-family: var(--md-font-family);
+  font-size: var(--md-font-size);
+  line-height: 1.8;
+  text-align: left;
+  color: hsl(var(--foreground));
+}
+
+#output {
+  font-family: var(--md-font-family);
+  font-size: var(--md-font-size);
+  line-height: 1.8;
+  text-align: left;
+}
+
+#output section > :first-child {
+  margin-top: 0 !important;
+}
+
+#output p,
+#output blockquote,
+#output ul,
+#output ol,
+#output pre,
+#output table,
+#output figure,
+#output hr,
+#output .md-blockquote {
+  margin-block: 1.25em;
+}
+
+#output ul,
+#output ol {
+  padding-left: 1.5em;
+}
+
+#output li {
+  margin-bottom: 0.5em;
+}
+
+#output img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#output table {
+  width: 100%;
+}
+
+#output th,
+#output td {
+  text-align: left;
+}
+
+#output code {
+  word-break: break-word;
+}
+
+#output pre.code__pre,
+#output .hljs.code__pre {
+  overflow: auto;
+}
+
+#output pre.code__pre > code,
+#output .hljs.code__pre > code {
+  display: block;
+  margin: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  font-size: inherit;
+  line-height: 1.75;
+  word-break: normal;
+}
+
+#output pre.code__pre > .mac-sign,
+#output .hljs.code__pre > .mac-sign {
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+#output pre.code__pre .line-numbers,
+#output .hljs.code__pre .line-numbers {
+  flex: 0 0 auto;
+}
+
+#output pre.code__pre .code-scroll > div,
+#output .hljs.code__pre .code-scroll > div {
+  margin: 0;
+}
+
+#output figcaption,
+#output .md-figcaption,
+#output p.footnotes {
+  font-size: 0.92em;
+  line-height: 1.7;
+  text-align: center;
+  color: color-mix(in srgb, hsl(var(--foreground)) 60%, white);
+}
+
+#output .md-blockquote {
+  padding: 1em 1.2em;
+  border: 1px solid color-mix(in srgb, var(--md-primary-color) 18%, #d5d5d5);
+  border-left: 4px solid var(--md-primary-color);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--md-primary-color) 6%, white);
+}
+
+#output .md-blockquote-p {
+  margin: 0;
+}
+
+/* GFM 提示块。
+ *
+ * 提示块的 DOM 就是 <blockquote class="markdown-alert ...">，主题为自己的引用块写的
+ * `blockquote { color }` 会被它继承。所以这里必须用 class 选择器把前景色显式写死——
+ * class 的特异性高于主题的元素选择器，主题的字色不会再漏进来。
+ *
+ * 配色全部由两个变量推导：--md-alert-paper（纸面）与 --md-alert-ink（墨色）。
+ * 主题只要在 section 上声明这两个值，提示块就会跟着主题走；深色主题给深纸面浅墨色，
+ * 推导出来的仍然是达标的对比度。
+ */
+#output .markdown-alert {
+  --alert-paper: var(--md-alert-paper, #ffffff);
+  --alert-ink: var(--md-alert-ink, #1f2733);
+  --alert-hue: #5b6675;
+  --alert-accent: var(--alert-hue);
+  --alert-border: color-mix(in srgb, var(--alert-hue) 30%, var(--alert-paper));
+  --alert-background: color-mix(in srgb, var(--alert-hue) 9%, var(--alert-paper));
+  --alert-foreground: color-mix(in srgb, var(--alert-ink) 92%, var(--alert-hue));
+  --alert-title-color: color-mix(in srgb, var(--alert-hue) 82%, var(--alert-ink));
+
+  padding: 1em 1.1em;
+  border: 1px solid var(--alert-border);
+  border-left: 4px solid var(--alert-accent);
+  border-radius: var(--md-alert-radius, 12px);
+  background: var(--alert-background);
+  color: var(--alert-foreground);
+  box-shadow: none;
+  /* 主题给引用块定的排版（居中、斜体、加粗）同样会漏进来，一起归位 */
+  font-style: normal;
+  font-weight: 400;
+  text-align: left;
+}
+
+#output .markdown-alert-note,
+#output .markdown-alert-todo { --alert-hue: #2f6fd0; }
+
+#output .markdown-alert-tip,
+#output .markdown-alert-success,
+#output .markdown-alert-done { --alert-hue: #2f8a45; }
+
+#output .markdown-alert-info,
+#output .markdown-alert-abstract,
+#output .markdown-alert-summary,
+#output .markdown-alert-tldr { --alert-hue: #0f7fa8; }
+
+#output .markdown-alert-important,
+#output .markdown-alert-example { --alert-hue: #7a4fd0; }
+
+#output .markdown-alert-warning,
+#output .markdown-alert-question,
+#output .markdown-alert-help,
+#output .markdown-alert-faq { --alert-hue: #a8730f; }
+
+#output .markdown-alert-caution,
+#output .markdown-alert-failure,
+#output .markdown-alert-fail,
+#output .markdown-alert-missing,
+#output .markdown-alert-danger,
+#output .markdown-alert-error,
+#output .markdown-alert-bug { --alert-hue: #c93b32; }
+
+#output .markdown-alert-quote,
+#output .markdown-alert-cite { --alert-hue: #5b6675; }
+
+/* 主题给 blockquote 加的伪元素装饰（例如引号字符）不应该跑到提示块上 */
+#output .markdown-alert::before,
+#output .markdown-alert::after {
+  content: none;
+}
+
+#output .markdown-alert p,
+#output .markdown-alert li,
+#output .markdown-alert td,
+#output .markdown-alert th,
+#output .markdown-alert blockquote {
+  color: var(--alert-foreground);
+}
+
+#output .markdown-alert p {
+  text-indent: 0;
+  font-style: normal;
+  font-weight: 400;
+  text-align: left;
+}
+
+#output .markdown-alert > :last-child {
+  margin-bottom: 0;
+}
+
+#output .markdown-alert > :first-child {
+  margin-top: 0;
+}
+
+#output .markdown-alert [class*="alert-title"],
+#output .alert-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin: 0 0 0.55em;
+  color: var(--alert-title-color);
+  font-weight: 700;
+}
+
+#output .markdown-alert [class*="alert-icon"] {
+  color: var(--alert-title-color);
+  fill: currentColor;
+}
+
+.mermaid-diagram .nodeLabel p {
+  color: unset !important;
+  letter-spacing: unset !important;
+}
+
+#output .md-media-block,
+.md-layout-preview .md-media-block {
+  margin-block: 1.4em;
+  width: min(100%, var(--md-media-block-width, 100%));
+  margin-inline: auto;
+  overflow: visible;
+}
+
+#output .md-media-block--quiet,
+.md-layout-preview .md-media-block--quiet,
+#output .md-media-block--hero,
+.md-layout-preview .md-media-block--hero {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#output .md-media-block--frame,
+.md-layout-preview .md-media-block--frame,
+#output .md-media-combo,
+.md-layout-preview .md-media-combo {
+  border: 1px solid color-mix(in srgb, var(--md-primary-color) 8%, #dbdbdb);
+  border-radius: 22px;
+  padding: 0.9rem;
+  background: color-mix(in srgb, var(--md-primary-color) 3%, white);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.04);
+}
+
+#output .md-media-block__header,
+.md-layout-preview .md-media-block__header {
+  margin-bottom: 0.72rem;
+}
+
+#output .md-media-block__label,
+.md-layout-preview .md-media-block__label {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 0.35rem;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--md-primary-color);
+  font-size: 0.74em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+#output .md-media-block__title,
+.md-layout-preview .md-media-block__title,
+#output .md-media-content__title,
+.md-layout-preview .md-media-content__title {
+  margin: 0;
+  font-size: 1.04em;
+  line-height: 1.42;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+}
+
+#output .md-media-block__lead,
+.md-layout-preview .md-media-block__lead,
+#output .md-media-content__body,
+.md-layout-preview .md-media-content__body,
+#output .md-media-content__meta,
+.md-layout-preview .md-media-content__meta {
+  margin: 0.48rem 0 0;
+  color: color-mix(in srgb, hsl(var(--foreground)) 74%, white);
+  line-height: 1.72;
+}
+
+#output .md-media-grid,
+.md-layout-preview .md-media-grid {
+  display: grid;
+  gap: 0.72rem;
+}
+
+#output .md-media-grid--duo,
+.md-layout-preview .md-media-grid--duo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#output .md-media-grid--vertical-pair,
+.md-layout-preview .md-media-grid--vertical-pair,
+#output .md-media-grid--vertical-strip,
+.md-layout-preview .md-media-grid--vertical-strip {
+  grid-template-columns: 1fr;
+}
+
+#output .md-media-grid--duo-focus,
+.md-layout-preview .md-media-grid--duo-focus {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: stretch;
+}
+
+#output .md-media-grid--triptych,
+.md-layout-preview .md-media-grid--triptych {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#output .md-media-grid--filmstrip,
+.md-layout-preview .md-media-grid--filmstrip {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+#output .md-media-grid--stacked,
+.md-layout-preview .md-media-grid--stacked {
+  grid-template-columns: 1fr;
+}
+
+#output .md-media-grid--stacked-tail,
+.md-layout-preview .md-media-grid--stacked-tail {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#output .md-media-grid--mosaic,
+.md-layout-preview .md-media-grid--mosaic {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: stretch;
+}
+
+#output .md-media-grid--mosaic-side,
+.md-layout-preview .md-media-grid--mosaic-side {
+  grid-template-columns: 1fr;
+}
+
+#output .md-media-figure,
+.md-layout-preview .md-media-figure {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+#output .md-media-figure__frame,
+.md-layout-preview .md-media-figure__frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--md-primary-color) 5%, #f8fafc);
+}
+
+#output .md-media-figure__frame::before,
+.md-layout-preview .md-media-figure__frame::before {
+  content: '';
+  display: block;
+  padding-top: var(--md-media-ratio-percent, 62.5%);
+}
+
+#output .md-media-figure__frame > .md-media-figure__image,
+.md-layout-preview .md-media-figure__frame > .md-media-figure__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  border-radius: inherit;
+  background: transparent;
+}
+
+#output .md-media-figure > .md-media-figure__image,
+.md-layout-preview .md-media-figure > .md-media-figure__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--md-media-aspect, 16 / 10);
+  min-height: var(--md-media-min-height, 0px);
+  object-fit: cover;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--md-primary-color) 5%, #f8fafc);
+}
+
+#output .md-media-figure__image,
+.md-layout-preview .md-media-figure__image {
+  max-width: none;
+}
+
+#output .md-media-figure--auto .md-media-figure__frame,
+.md-layout-preview .md-media-figure--auto .md-media-figure__frame {
+  min-height: 0;
+}
+
+#output .md-media-figure--auto .md-media-figure__image,
+.md-layout-preview .md-media-figure--auto .md-media-figure__image {
+  aspect-ratio: auto;
+}
+
+#output .md-media-figure--auto .md-media-figure__frame::before,
+.md-layout-preview .md-media-figure--auto .md-media-figure__frame::before {
+  display: none;
+}
+
+#output .md-media-figure--auto .md-media-figure__frame > .md-media-figure__image,
+.md-layout-preview .md-media-figure--auto .md-media-figure__frame > .md-media-figure__image {
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+#output .md-media-figure--frame .md-media-figure__image,
+.md-layout-preview .md-media-figure--frame .md-media-figure__image {
+  border: 1px solid color-mix(in srgb, var(--md-primary-color) 8%, #d4d4d4);
+}
+
+#output .md-media-figure--frame .md-media-figure__frame,
+.md-layout-preview .md-media-figure--frame .md-media-figure__frame {
+  border: 1px solid color-mix(in srgb, var(--md-primary-color) 8%, #d4d4d4);
+}
+
+#output .md-media-figure--hero .md-media-figure__image,
+.md-layout-preview .md-media-figure--hero .md-media-figure__image {
+  aspect-ratio: 16 / 9;
+}
+
+#output .md-media-figure--focus .md-media-figure__frame,
+.md-layout-preview .md-media-figure--focus .md-media-figure__frame,
+#output .md-media-figure--stack-hero .md-media-figure__frame,
+.md-layout-preview .md-media-figure--stack-hero .md-media-figure__frame {
+  min-height: max(var(--md-media-min-height, 230px), 230px);
+}
+
+#output .md-media-figure--focus .md-media-figure__image,
+.md-layout-preview .md-media-figure--focus .md-media-figure__image,
+#output .md-media-figure--stack-hero .md-media-figure__image,
+.md-layout-preview .md-media-figure--stack-hero .md-media-figure__image {
+  height: 100%;
+  min-height: max(var(--md-media-min-height, 230px), 230px);
+}
+
+#output .md-media-figure__caption,
+.md-layout-preview .md-media-figure__caption {
+  padding: 0.6rem 0.2rem 0;
+  font-size: 0.84em;
+  line-height: 1.55;
+  color: color-mix(in srgb, hsl(var(--foreground)) 62%, white);
+  text-align: center;
+}
+
+#output .md-media-figure--scroll,
+.md-layout-preview .md-media-figure--scroll {
+  border-radius: 18px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--md-primary-color) 3%, white);
+}
+
+#output .md-media-scroll-window,
+.md-layout-preview .md-media-scroll-window {
+  height: var(--md-media-scroll-height, 420px);
+  max-height: var(--md-media-scroll-height, 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--md-primary-color) 32%, #b8b8b8) transparent;
+}
+
+#output .md-media-scroll-window::-webkit-scrollbar,
+.md-layout-preview .md-media-scroll-window::-webkit-scrollbar {
+  width: 8px;
+}
+
+#output .md-media-scroll-window::-webkit-scrollbar-thumb,
+.md-layout-preview .md-media-scroll-window::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--md-primary-color) 28%, #c8c8c8);
+}
+
+#output .md-media-scroll-window__image,
+.md-layout-preview .md-media-scroll-window__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--md-primary-color) 5%, #f8fafc);
+}
+
+#output .md-media-combo,
+.md-layout-preview .md-media-combo {
+  display: grid;
+  gap: 0.82rem;
+}
+
+#output .md-media-combo--editorial,
+.md-layout-preview .md-media-combo--editorial {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+#output .md-media-combo--reverse .md-media-combo__figure,
+.md-layout-preview .md-media-combo--reverse .md-media-combo__figure {
+  order: 2;
+}
+
+#output .md-media-combo__content,
+.md-layout-preview .md-media-combo__content,
+#output .md-media-combo__spotlight-card,
+.md-layout-preview .md-media-combo__spotlight-card,
+#output .md-media-combo__caption-band,
+.md-layout-preview .md-media-combo__caption-band,
+#output .md-media-story-card,
+.md-layout-preview .md-media-story-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--md-primary-color) 3%, white);
+  border: 1px solid color-mix(in srgb, var(--md-primary-color) 6%, #dedede);
+}
+
+#output .md-media-combo__content,
+.md-layout-preview .md-media-combo__content,
+#output .md-media-combo__spotlight-card,
+.md-layout-preview .md-media-combo__spotlight-card,
+#output .md-media-combo__caption-band,
+.md-layout-preview .md-media-combo__caption-band {
+  padding: 0.95rem 1rem;
+}
+
+#output .md-media-content__link,
+.md-layout-preview .md-media-content__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.78rem;
+  color: var(--md-primary-color);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+#output .md-media-combo--spotlight,
+.md-layout-preview .md-media-combo--spotlight {
+  gap: 0.8rem;
+}
+
+#output .md-media-combo--caption-band,
+.md-layout-preview .md-media-combo--caption-band {
+  gap: 0.72rem;
+}
+
+#output .md-media-story-grid,
+.md-layout-preview .md-media-story-grid {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#output .md-media-story-card,
+.md-layout-preview .md-media-story-card {
+  overflow: hidden;
+}
+
+#output .md-media-story-card .md-media-content,
+.md-layout-preview .md-media-story-card .md-media-content {
+  padding: 0.85rem 0.92rem 0.95rem;
+}
+
+#output .md-media-content--compact,
+.md-layout-preview .md-media-content--compact {
+  gap: 0.25rem;
+}
+
+@media (max-width: 640px) {
+  #output .md-media-grid--duo,
+  .md-layout-preview .md-media-grid--duo,
+  #output .md-media-grid--duo-focus,
+  .md-layout-preview .md-media-grid--duo-focus,
+  #output .md-media-grid--triptych,
+  .md-layout-preview .md-media-grid--triptych {
+    grid-template-columns: 1fr;
+  }
+
+  #output .md-media-grid--filmstrip,
+  .md-layout-preview .md-media-grid--filmstrip,
+  #output .md-media-grid--stacked-tail,
+  .md-layout-preview .md-media-grid--stacked-tail,
+  #output .md-media-grid--mosaic,
+  .md-layout-preview .md-media-grid--mosaic,
+  #output .md-media-combo--editorial,
+  .md-layout-preview .md-media-combo--editorial,
+  #output .md-media-story-grid,
+  .md-layout-preview .md-media-story-grid {
+    grid-template-columns: 1fr;
+  }
+}

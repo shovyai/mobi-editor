@@ -1,0 +1,45 @@
+{
+  "name": "mobi",
+  "type": "module",
+  "version": "5.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.34.5",
+  "description": "墨笔 · 写完就能贴进公众号的 Markdown 排版编辑器",
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shovyai/mobi-editor"
+  },
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "start": "VITE_MP_PROXY_ORIGIN=http://127.0.0.1:8787 pnpm --parallel --filter @mobi/web --filter @mobi/api start",
+    "start:web": "pnpm web dev",
+    "build:web": "pnpm --filter @mobi/web build",
+    "proxy": "pnpm --filter @mobi/api start",
+    "web": "pnpm --filter @mobi/web",
+    "type-check": "pnpm --filter @mobi/web type-check && pnpm --filter @mobi/api type-check && pnpm --filter @mobi/obsidian type-check",
+    "lint": "eslint . && node scripts/lint-ui-tokens.mjs",
+    "lint:tokens": "node scripts/lint-ui-tokens.mjs",
+    "lint:fix": "eslint . --fix",
+    "test": "vitest run && pnpm --filter @mobi/api test",
+    "test:watch": "vitest",
+    "package:static": "pnpm --filter @mobi/web package:static",
+    "package:obsidian": "pnpm --filter @mobi/obsidian package:standalone"
+  },
+  "dependencies": {
+    "@codemirror/state": "6.6.0",
+    "@codemirror/view": "6.40.0"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^9.3.0",
+    "@types/node": "^25.5.0",
+    "@vitest/coverage-v8": "^4.1.10",
+    "eslint": "^10.8.1",
+    "jsdom": "^30.0.1",
+    "marked": "^17.0.5",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.10"
+  }
+}

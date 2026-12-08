@@ -1,0 +1,197 @@
+/* 霓虹粗野：故障信号、套色错位与黑色警示条构成高冲突表达版面。 */
+
+section,
+container {
+  --theme-accent: var(--md-primary-color);
+  --theme-ink: #0d0d12;
+  --theme-body: #30303a;
+  --theme-dim: #686875;
+  --theme-line: #cfcfd8;
+  --theme-surface: #f1f1f5;
+  --theme-paper: #fffdf7;
+  --theme-panel: #ffffff;
+  --theme-cyan: #19d9e6;
+  --theme-pink: #ff3b88;
+
+  --sk-space: 1;
+  --sk-h1-scale: 1.72;
+  --sk-h2-scale: 1.38;
+  --sk-h3-scale: 1.25;
+  --sk-h4-scale: 1.12;
+  --sk-h1-weight: 900;
+  --sk-h1-leading: 1.16;
+  --sk-h2-weight: 900;
+  --sk-h3-weight: 800;
+  --sk-radius: 0px;
+  --sk-body-leading: 1.8;
+  --sk-body-tracking: 0.025em;
+  --sk-para-gap: 1.05;
+  --sk-list-indent: 1.5em;
+  --sk-marker-color: var(--theme-pink);
+  --sk-code-radius: 0px;
+  --sk-code-color: var(--theme-ink);
+  --sk-code-surface: #dff9fa;
+  --sk-cell-pad: 0.74em 0.86em;
+  --sk-table-head-surface: var(--theme-ink);
+  --sk-table-head-ink: #ffffff;
+  --sk-table-zebra: #f3f3f6;
+  --sk-link-color: var(--theme-ink);
+  --sk-em-color: var(--theme-ink);
+  --sk-strong-color: var(--theme-ink);
+  --sk-hr-color: var(--theme-pink);
+  --md-alert-radius: 0px;
+
+  background-color: var(--theme-paper);
+  padding: 1.2em 1.05em 1.4em;
+}
+
+h1 {
+  margin-top: calc(var(--md-font-size) * 1.88 * var(--sk-space));
+  margin-bottom: calc(var(--md-font-size) * 0.94 * var(--sk-space));
+  padding: 0.82em 0.76em 0.72em;
+  color: #ffffff;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  border: 3px solid var(--theme-ink);
+  background-color: var(--theme-ink);
+  box-shadow: 0.34em 0.34em 0 var(--theme-cyan), -0.16em -0.16em 0 var(--theme-pink);
+}
+
+h1::before {
+  content: "SIGNAL / LIVE";
+  display: block;
+  margin-bottom: 1.1em;
+  color: var(--theme-cyan);
+  font-size: calc(var(--md-font-size) * 0.6);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.28em;
+}
+
+h2 {
+  margin-top: calc(var(--md-font-size) * 1.88 * var(--sk-space));
+  margin-bottom: calc(var(--md-font-size) * 0.94 * var(--sk-space));
+  margin-left: -0.45em;
+  margin-right: -0.45em;
+  display: block;
+  padding: 0.4em 0.9em;
+  color: #fff;
+  letter-spacing: 0.035em;
+  border: 2px solid var(--theme-ink);
+  background-color: color-mix(in srgb, var(--theme-accent) 82%, #0d0d12);
+  box-shadow: 0.22em 0.22em 0 var(--theme-ink);
+}
+
+p,
+li {
+  text-align: left;
+}
+
+h2::after {
+  content: "";
+  display: inline-block;
+  width: 0.65em;
+  height: 0.65em;
+  margin-left: 0.55em;
+  border: 2px solid #ffffff;
+  background: var(--theme-pink);
+  vertical-align: 0.02em;
+}
+
+h3 {
+  margin-top: calc(var(--md-font-size) * 1.88 * var(--sk-space));
+  margin-bottom: calc(var(--md-font-size) * 0.94 * var(--sk-space));
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+h3::before {
+  content: "//";
+  margin-right: 0.5em;
+  color: var(--theme-pink);
+}
+
+h4,
+h5,
+h6 {
+  color: var(--theme-ink);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+blockquote {
+  padding: 1em 1.15em;
+  border: 2px solid var(--theme-ink);
+  border-left: 0.48em solid var(--theme-pink);
+  border-radius: 0;
+  background: var(--theme-panel);
+  color: var(--theme-body);
+  box-shadow: 0.28em 0.28em 0 #dff9fa;
+}
+
+blockquote p {
+  color: var(--theme-body);
+}
+
+pre.code__pre,
+.hljs.code__pre {
+  border: 2px solid var(--theme-ink);
+  background: #111118;
+  box-shadow: 0.3em 0.3em 0 var(--theme-cyan);
+}
+
+code {
+  border: 1px solid var(--theme-ink);
+}
+
+table {
+  border: 2px solid var(--theme-ink);
+}
+
+th {
+  border: 1px solid var(--theme-ink);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+td {
+  border: 1px solid var(--theme-ink);
+  background: var(--theme-panel);
+}
+
+a {
+  border-bottom: 0.3em solid #8ff1f5;
+}
+
+strong {
+  padding: 0 0.08em;
+  font-weight: 900;
+  border-bottom: 0.3em solid #ffabd0;
+}
+
+img {
+  border: 2px solid var(--theme-ink);
+  box-shadow: 0.34em 0.34em 0 var(--theme-cyan);
+}
+
+figcaption,
+.md-figcaption {
+  color: var(--theme-dim);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+hr {
+  height: 0;
+  border: 0;
+  border-top: 3px solid var(--theme-ink);
+  border-bottom: 2px solid var(--theme-pink);
+}
+
+.markdown-alert {
+  border: 2px solid var(--theme-ink);
+  border-left: 0.45em solid var(--theme-ink);
+  box-shadow: 0.24em 0.24em 0 #dff9fa;
+}

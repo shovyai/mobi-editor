@@ -1,0 +1,187 @@
+/* 琥珀手册：以精装账簿的书脊双线、索引签和烫金页码承载品牌与商业故事。 */
+
+section,
+container {
+  --theme-accent: var(--md-primary-color);
+  --theme-ink: #302316;
+  --theme-body: #584839;
+  --theme-dim: #75634d;
+  --theme-line: #d8c3a5;
+  --theme-surface: #f8f0e4;
+  --theme-paper: #fffdf8;
+  --theme-panel: #fbf6ed;
+  --theme-gold: #a66f27;
+
+  --sk-space: 1;
+  --sk-h1-lead: 1.88;
+  --sk-h1-trail: 0.94;
+  --sk-h2-lead: 1.88;
+  --sk-h2-trail: 0.94;
+  --sk-h3-lead: 1.88;
+  --sk-h3-trail: 0.94;
+  --sk-h1-scale: 1.64;
+  --sk-h2-scale: 1.38;
+  --sk-h3-scale: 1.25;
+  --sk-h4-scale: 1.12;
+  --sk-h1-leading: 1.34;
+  --sk-h1-weight: 750;
+  --sk-h2-weight: 750;
+  --sk-h3-weight: 700;
+  --sk-h3-color: #5c4022;
+  --sk-radius: 4px;
+  --sk-body-leading: 1.8;
+  --sk-body-tracking: 0.025em;
+  --sk-para-gap: 0.72;
+  --sk-list-indent: 1.6em;
+  --sk-marker-color: var(--theme-gold);
+  --sk-code-radius: 3px;
+  --sk-code-color: #6b4e32;
+  --sk-code-surface: #f2e6d6;
+  --sk-cell-pad: 0.78em 0.9em;
+  --sk-table-head-surface: #6b4726;
+  --sk-table-head-ink: #ffffff;
+  --sk-table-head-line: #6b4726;
+  --sk-table-zebra: #fcf8f3;
+  --sk-img-radius: 4px;
+  --sk-link-color: #69461f;
+  --sk-em-color: #7a6450;
+  --sk-hr-color: var(--theme-gold);
+
+  background: var(--theme-paper);
+  padding: 1.15em 1.05em 1.45em;
+  border-left: 3px double var(--theme-line);
+  border-right: 3px double var(--theme-line);
+}
+
+h1 {
+  padding: 1em 0.85em 0.86em;
+  text-align: left;
+  letter-spacing: 0.08em;
+  border-left: 5px solid var(--theme-gold);
+  border-radius: 3px;
+  background-color: #fbf3e6;
+  box-shadow: 0.24em 0.24em 0 #eadcc7;
+}
+
+h1::before {
+  content: "THE AMBER LEDGER";
+  display: block;
+  margin-bottom: 1.25em;
+  color: #7b5528;
+  font-size: calc(var(--md-font-size) * 0.58);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: 0.3em;
+}
+
+h2 {
+  padding: 0.5em 0.7em;
+  color: var(--theme-ink);
+  border-left: 5px solid var(--theme-gold);
+  border-top: 1px solid var(--theme-line);
+  border-bottom: 1px solid var(--theme-line);
+  background: #faf4ea;
+}
+
+h2::before {
+  content: "◆";
+  display: inline-block;
+  margin-right: 0.62em;
+  color: var(--theme-gold);
+  font-size: calc(var(--md-font-size) * 0.62);
+  vertical-align: 0.18em;
+}
+
+h3 {
+  padding-left: 0.7em;
+  letter-spacing: 0.055em;
+  border-left: 3px solid var(--theme-line);
+}
+
+h4,
+h5,
+h6 {
+  color: color-mix(in srgb, var(--theme-ink) 80%, var(--theme-accent));
+  font-weight: 700;
+}
+
+p {
+  text-align: justify;
+  text-indent: 2em;
+}
+
+blockquote {
+  padding: 1em 1.25em;
+  border: 1px solid var(--theme-line);
+  border-left: 5px double var(--theme-gold);
+  border-radius: 3px;
+  background: #faf4ea;
+  color: #51402f;
+}
+
+blockquote::before {
+  content: "MARGINALIA";
+  display: block;
+  margin-bottom: 0.62em;
+  color: #795326;
+  font-size: calc(var(--md-font-size) * 0.58);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: 0.22em;
+}
+
+blockquote p,
+.markdown-alert p {
+  color: #51402f;
+  text-indent: 0;
+}
+
+pre.code__pre,
+.hljs.code__pre {
+  border-color: var(--theme-line);
+  background: #fffaf5;
+  box-shadow: 0.22em 0.22em 0 #ede0cf;
+}
+
+table {
+  border-top: 4px double var(--theme-gold);
+  border-bottom: 4px double var(--theme-gold);
+}
+
+th {
+  letter-spacing: 0.06em;
+}
+
+td {
+  border-bottom: 1px solid var(--theme-line);
+}
+
+a {
+  border-bottom: 1px solid rgba(107, 78, 50, 0.32);
+}
+
+strong {
+  color: color-mix(in srgb, var(--theme-ink) 80%, var(--theme-accent));
+}
+
+img {
+  border: 3px double var(--theme-line);
+  box-shadow: 0.28em 0.28em 0 #eee1cf;
+}
+
+figcaption,
+.md-figcaption {
+  padding-top: 0.42em;
+  letter-spacing: 0.06em;
+  border-top: 1px solid var(--theme-line);
+}
+
+hr {
+  width: 48%;
+  height: 0.24em;
+  margin-left: auto;
+  margin-right: auto;
+  border-top: 1px solid var(--theme-gold);
+  border-bottom: 1px solid var(--theme-gold);
+  background: #ead9bd;
+}

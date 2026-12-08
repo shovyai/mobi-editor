@@ -1,0 +1,204 @@
+/*
+ * 手机的 AI 单处审阅卡：贴底的面板，上两角面板圆角，抬高阴影。
+ * 一行头（种类 · 第几处、翻页、⋯）、一句说明、「看原文」、还原 / 保留两个 48 高的按钮。
+ * 只用令牌；动效只有按下和开关的颜色过渡。
+ */
+.ai-card {
+  position: fixed;
+  z-index: 31;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  gap: 10px;
+  padding: 10px 18px calc(14px + env(safe-area-inset-bottom));
+  border-radius: var(--mobi-radius-panel) var(--mobi-radius-panel) 0 0;
+  background: var(--mobi-surface);
+  box-shadow: var(--mobi-elev-3);
+  color: var(--mobi-text);
+  touch-action: pan-y;
+}
+
+.ai-card__grab {
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 2px;
+  border-radius: 2px;
+  background: var(--mobi-line-strong);
+}
+
+.ai-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ai-card__kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--mobi-fs-sm);
+  font-weight: 600;
+}
+
+.ai-card__kind i {
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--mobi-mark-bar);
+}
+
+.ai-card__kind[data-kind='added'] i {
+  background: var(--mobi-ok);
+}
+
+.ai-card__kind[data-kind='removed'] i {
+  background: var(--mobi-danger);
+}
+
+.ai-card__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ai-card__pos {
+  min-width: 44px;
+  color: var(--mobi-text-secondary);
+  font-size: var(--mobi-fs-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.ai-card__icon {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--mobi-radius-ctl);
+  background: transparent;
+  color: var(--mobi-text);
+}
+
+.ai-card__icon:active {
+  background: var(--mobi-fill-press);
+}
+
+.ai-card__body {
+  display: grid;
+  gap: 8px;
+}
+
+.ai-card__summary {
+  color: var(--mobi-text-secondary);
+  font-size: var(--mobi-fs-sm);
+}
+
+.ai-card__original {
+  max-height: 6.5em;
+  padding: 10px 12px;
+  overflow-y: auto;
+  border-radius: var(--mobi-radius-card);
+  background: var(--mobi-surface-sunken);
+  color: var(--mobi-text-secondary);
+  font-size: var(--mobi-fs-sm);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.ai-card__toggle {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  color: var(--mobi-text-secondary);
+  font-size: var(--mobi-fs-xs);
+}
+
+/* 开关：左边一个小滑块，开着时变墨色 */
+.ai-card__toggle i {
+  position: relative;
+  width: 28px;
+  height: 16px;
+  border-radius: var(--mobi-radius-full);
+  background: var(--mobi-line-strong);
+  transition: background-color var(--mobi-dur-fast) var(--mobi-ease-standard);
+}
+
+.ai-card__toggle i::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--mobi-surface-raised);
+  transition: transform var(--mobi-dur-fast) var(--mobi-ease-standard);
+}
+
+.ai-card__toggle[aria-pressed='true'] i {
+  background: var(--mobi-ink-solid);
+}
+
+.ai-card__toggle[aria-pressed='true'] i::after {
+  transform: translateX(12px);
+}
+
+.ai-card__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ai-card__btn {
+  height: 48px;
+  border-radius: var(--mobi-radius-full);
+  background: var(--mobi-field);
+  color: var(--mobi-text);
+  font-size: var(--mobi-fs-sm);
+  font-weight: 600;
+  transition: background-color var(--mobi-dur-fast) var(--mobi-ease-standard);
+}
+
+.ai-card__btn:active:not(:disabled) {
+  background: var(--mobi-fill-selected);
+}
+
+.ai-card__keep {
+  background: var(--mobi-ink-solid);
+  color: var(--mobi-text-on-ink);
+}
+
+.ai-card__keep:active:not(:disabled) {
+  background: var(--mobi-ink-solid);
+  opacity: 0.88;
+}
+
+.ai-card__btn:disabled {
+  opacity: 0.5;
+}
+
+.ai-card__icon:focus-visible,
+.ai-card__btn:focus-visible,
+.ai-card__toggle:focus-visible {
+  outline: 2px solid var(--mobi-primary);
+  outline-offset: 2px;
+}
+
+.ai-card__more {
+  padding: 4px 8px calc(12px + env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-card__toggle i,
+  .ai-card__toggle i::after,
+  .ai-card__btn {
+    transition-duration: 1ms;
+  }
+}

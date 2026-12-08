@@ -1,0 +1,149 @@
+/*
+ * AI 弹窗（改写面板、AI 设置）共用的外观，和站内 Craft 方向的面板对齐：
+ * 浮起的大圆角面板 + 四层环境阴影，不画描边；标题用宋体；输入框和分段控件用 --mobi-field 底，
+ * 圆角 12px，焦点是朱砂 2px 轮廓；主按钮是朱砂胶囊，选中态和对勾用朱砂。
+ * 只覆盖这两个弹窗，不改共用的 ui/dialog，所以选择器都挂在 .ai-dialog 下（[data-state] 用来压过 Tailwind 工具类）。
+ */
+.ai-dialog[data-state] {
+  gap: 16px;
+  padding: 24px;
+  border: 0;
+  border-radius: var(--mobi-radius-panel);
+  box-shadow: var(--mobi-elev-ambient);
+}
+
+.ai-dialog .ai-dialog__title {
+  color: var(--mobi-text);
+  font-family: var(--mobi-font-title);
+  font-size: var(--mobi-fs-xl);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ai-dialog .ai-dialog__lead {
+  color: var(--mobi-text-secondary);
+  font-size: var(--mobi-fs-sm);
+  line-height: 1.6;
+}
+
+/* 共用的关闭按钮：和宋体标题同一行，圆角跟输入框一档 */
+.ai-dialog[data-state] > button:last-child {
+  top: 20px;
+  right: 20px;
+  border-radius: var(--mobi-radius-ctl);
+}
+
+/* 小标题：加深加粗拉开层级，中文字距保持 0 */
+.ai-dialog .ai-label {
+  color: var(--mobi-text);
+  font-size: var(--mobi-fs-sm);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ai-dialog .ai-label small {
+  margin-left: 0.6em;
+  color: var(--mobi-text-tertiary);
+  font-size: var(--mobi-fs-xs);
+  font-weight: 400;
+}
+
+/* 输入框、多行框、下拉：浅底无描边，焦点才出轮廓 */
+.ai-dialog input:not([type='checkbox']),
+.ai-dialog textarea,
+.ai-dialog select {
+  width: 100%;
+  border: 0;
+  border-radius: var(--mobi-radius-ctl);
+  background: var(--mobi-field);
+  color: var(--mobi-text);
+  font-family: inherit;
+  font-size: var(--mobi-fs-sm);
+}
+
+.ai-dialog input:not([type='checkbox']),
+.ai-dialog select {
+  height: 40px;
+  padding: 0 12px;
+}
+
+.ai-dialog textarea {
+  min-height: 72px;
+  padding: 10px 12px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.ai-dialog input::placeholder,
+.ai-dialog textarea::placeholder {
+  color: var(--mobi-text-tertiary);
+}
+
+.ai-dialog input:not([type='checkbox']):focus-visible,
+.ai-dialog textarea:focus-visible,
+.ai-dialog select:focus-visible {
+  outline: 2px solid var(--mobi-primary);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+/* 原生下拉：去掉系统外观，箭头由旁边的图标画 */
+.ai-select {
+  position: relative;
+  display: block;
+}
+
+.ai-select select {
+  padding-right: 36px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.ai-select > svg {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  color: var(--mobi-text-secondary);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+/* 方形图标按钮（显示 / 隐藏 Key）：和输入框同高同底 */
+.ai-dialog .ai-icon-btn {
+  flex-shrink: 0;
+  border-radius: var(--mobi-radius-ctl);
+  background: var(--mobi-field);
+  color: var(--mobi-text-secondary);
+}
+
+.ai-dialog .ai-icon-btn:hover {
+  background: var(--mobi-fill-press);
+  color: var(--mobi-text);
+}
+
+/* 主按钮：朱砂胶囊带自己的色投影，和顶栏「下一步」同一手势 */
+.ai-dialog .ai-btn-primary {
+  box-shadow: var(--mobi-elev-fab);
+}
+
+.ai-dialog .ai-btn-primary:disabled {
+  box-shadow: none;
+}
+
+/* 状态提示：用色块做底，字用同色系深色 */
+.ai-status {
+  padding: 8px 12px;
+  border-radius: var(--mobi-radius-ctl);
+  font-size: var(--mobi-fs-sm);
+  line-height: 1.6;
+}
+
+.ai-status[data-ok='true'] {
+  background: var(--mobi-tint-mint);
+  color: var(--mobi-tint-mint-ink);
+}
+
+.ai-status[data-ok='false'] {
+  background: var(--mobi-tint-blush);
+  color: var(--mobi-tint-blush-ink);
+}

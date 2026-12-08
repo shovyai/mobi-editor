@@ -1,0 +1,10 @@
+{
+  "id": "mobi",
+  "name": "Mobi Editor",
+  "version": "0.1.1",
+  "minAppVersion": "1.7.2",
+  "description": "Format notes offline and copy them into WeChat Official Accounts.",
+  "author": "Shovy",
+  "authorUrl": "https://github.com/shovyai",
+  "isDesktopOnly": true
+}

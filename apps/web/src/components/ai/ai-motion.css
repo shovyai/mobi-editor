@@ -1,0 +1,46 @@
+/*
+ * AI 弹窗的动效：只用项目统一的时长和缓动令牌（assets/tokens.css），
+ * 只动 opacity，不触发布局；列表逐项浮起走 utils/motion.ts 的 playListEnter。
+ * 用户开了「减少动态效果」时，过渡压到几乎瞬时。
+ */
+
+/* 状态切换（开始 / 生成中 / 出错 / 方案）：旧的淡出、新的淡入 */
+.ai-swap-enter-active {
+  transition: opacity var(--mobi-dur-base) var(--mobi-ease-standard);
+}
+
+.ai-swap-leave-active {
+  transition: opacity var(--mobi-dur-exit) var(--mobi-ease-exit);
+}
+
+.ai-swap-enter-from,
+.ai-swap-leave-to {
+  opacity: 0;
+}
+
+/* 对比行、方案行：接受 / 拒绝 / 写入后，边框、底色和透明度平滑过渡，而不是瞬间跳变 */
+.ai-row {
+  transition:
+    border-color var(--mobi-dur-fast) var(--mobi-ease-standard),
+    background-color var(--mobi-dur-fast) var(--mobi-ease-standard),
+    opacity var(--mobi-dur-base) var(--mobi-ease-standard);
+}
+
+.ai-row[data-status='accepted'] {
+  border-color: color-mix(in srgb, var(--mobi-primary) 45%, var(--mobi-line));
+  background-color: color-mix(in srgb, var(--mobi-primary) 4%, transparent);
+}
+
+.ai-row[data-status='rejected'],
+.ai-row[data-status='applied'],
+.ai-row[data-status='stale'] {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-swap-enter-active,
+  .ai-swap-leave-active,
+  .ai-row {
+    transition-duration: 1ms;
+  }
+}

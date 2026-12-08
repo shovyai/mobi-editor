@@ -1,0 +1,68 @@
+allowBuilds:
+  core-js: false
+  esbuild: true
+  vue-demi: true
+
+shellEmulator: true
+
+supportedArchitectures:
+  cpu:
+    - arm64
+    - x64
+  libc:
+    - glibc
+    - musl
+  os:
+    - darwin
+    - linux
+    - win32
+
+trustPolicy: no-downgrade
+
+packages:
+  - apps/api
+  - apps/obsidian
+  - apps/web
+  - packages/config
+  - packages/core
+  - packages/shared
+
+overrides:
+  '@codemirror/state': 6.6.0
+  '@codemirror/view': 6.40.0
+  ajv@^8: ^8.18.0
+  bn.js: '>=5.2.3'
+  bn.js@^5: ^5.2.3
+  confbox: 0.2.2
+  core-js: ^3.48.0
+  cross-spawn@<7: ^7.0.6
+  crypto-browserify: npm:empty-module@0.0.2
+  dompurify@<3.3.2: ^3.3.2
+  flatted@<3.4.0: ^3.4.0
+  glob@<8: ^10.5.0
+  glob@^10: ^10.5.0
+  juice: 11.0.3
+  lodash-es: ^4.17.23
+  markdown-it: ^14.1.1
+  minimatch: ^10.2.4
+  minimatch@^10: ^10.2.4
+  minimatch@^5: ^10.2.4
+  minimatch@^9: ^10.2.4
+  prettier: 2.8.8
+  qs: ^6.14.2
+  querystring: npm:qs@^6.14.2
+  # 统一旧版 semver 到 7.x：常用的 satisfies/gte/coerce 接口保持兼容，
+  # 处理方式与上面的 minimatch、glob 一致。
+  semver@<7: ^7.8.5
+  serialize-javascript@<7.0.3: ^7.0.4
+  source-map@0.8.0-beta.0: 0.7.4
+  # eslint-plugin-obsidianmd → json-schema-validator 会拉 synckit@0.9.x，其发布信任证据弱于仓内已有的 0.11.x
+  synckit: ^0.11.13
+  underscore@<1.13.8: 1.13.8
+  undici@^6: ^6.24.0
+  undici@^7: ^7.24.0
+  workbox-build>source-map: 0.7.4
+  yauzl: ^3.2.1
+
+patchedDependencies:
+  '@codemirror/view@6.40.0': patches/@codemirror__view@6.40.0.patch

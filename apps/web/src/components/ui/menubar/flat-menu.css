@@ -1,0 +1,78 @@
+/*
+ * 平铺菜单（手机「⋯」底部面板里的文件 / 编辑 / 设置 / 帮助）。
+ * 行高 48 满足触屏点按目标；分组小标题用次级文字色；分组之间只靠间距和细线分开，没有边框盒子。
+ */
+.flat-menu__group {
+  padding: 4px 8px 8px;
+}
+
+.flat-menu__group + .flat-menu__group {
+  border-top: 1px solid var(--mobi-line);
+}
+
+.flat-menu__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 12px 4px;
+  color: var(--mobi-text-tertiary);
+  font-size: var(--mobi-fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.flat-menu__list {
+  display: grid;
+}
+
+/* 文件里的「复制为…」「导出」是嵌套的小组：不另加外边距和分隔线，只靠小标题区分 */
+.flat-menu__list .flat-menu__group {
+  padding: 0;
+  border-top: 0;
+}
+
+.flat-menu__label svg {
+  width: 14px;
+  height: 14px;
+}
+
+.flat-menu__item {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--mobi-radius-ctl);
+  background: transparent;
+  color: var(--mobi-text);
+  font-size: var(--mobi-fs-sm);
+  text-align: left;
+  transition: background-color var(--mobi-dur-fast) var(--mobi-ease-standard);
+}
+
+.flat-menu__item:active {
+  background: var(--mobi-fill-press);
+}
+
+.flat-menu__item:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.flat-menu__item:focus-visible {
+  outline: 2px solid var(--mobi-primary);
+  outline-offset: -2px;
+}
+
+.flat-menu__sep {
+  height: 1px;
+  margin: 4px 12px;
+  background: var(--mobi-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flat-menu__item {
+    transition-duration: 1ms;
+  }
+}

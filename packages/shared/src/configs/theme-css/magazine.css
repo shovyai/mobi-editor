@@ -1,0 +1,175 @@
+/* 奢刊衬线：香槟金、装饰艺术扇纹与高留白的文化杂志内页。 */
+
+section,
+container {
+  --theme-accent: var(--md-primary-color);
+  --theme-ink: #111111;
+  --theme-body: #2d2d2d;
+  --theme-dim: #7a7268;
+  --theme-line: #ddd4cb;
+  --theme-surface: rgba(17, 17, 17, 0.06);
+  --theme-paper: #ffffff;
+  --theme-rule: color-mix(in srgb, var(--theme-accent) 45%, var(--theme-ink));
+
+  --sk-space: 1;
+  --sk-h1-scale: 1.62;
+  --sk-h2-scale: 1.38;
+  --sk-h3-scale: 1.25;
+  --sk-h4-scale: 1.05;
+  --sk-h1-lead: 1.88;
+  --sk-h1-trail: 0.94;
+  --sk-h2-lead: 1.88;
+  --sk-h2-trail: 0.94;
+  --sk-h1-weight: 500;
+  --sk-h1-leading: 1.2;
+  --sk-h2-inset: 12%;
+  --sk-h2-pad: 0.7em 0;
+  --sk-h2-weight: 500;
+  --sk-radius: 16px;
+  --sk-body-leading: 1.75;
+  --sk-para-gap: 0;
+  --sk-body-tracking: 0.02em;
+  --sk-list-indent: 1.6em;
+  --sk-marker-color: #b4a894;
+  --sk-code-radius: 6px;
+  --sk-code-color: var(--theme-ink);
+  --sk-cell-pad: 0.75em 0.85em;
+  --sk-table-head-line: var(--theme-ink);
+  --sk-table-zebra: #faf8f4;
+  --sk-img-radius: 18px;
+  --sk-link-color: color-mix(in srgb, var(--theme-accent) 62%, var(--theme-ink));
+  --sk-em-color: #4a4a4a;
+  --sk-hr-color: var(--theme-rule);
+
+  letter-spacing: 0.02em;
+}
+
+p {
+  text-align: justify;
+  text-indent: 2em;
+}
+
+li {
+  text-align: justify;
+}
+
+blockquote p,
+.markdown-alert p,
+li p,
+th p,
+td p,
+figcaption p,
+.md-figcaption p {
+  text-indent: 0;
+}
+
+h1 {
+  padding: 1.15em 0.8em 0.95em;
+  text-align: center;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-top: 1px solid var(--theme-rule);
+  border-bottom: 1px solid var(--theme-rule);
+  background-color: #fcfaf6;
+  box-shadow: inset 0 0 0 0.35em #fcfaf6;
+}
+
+h1::before {
+  content: "EDITORIAL";
+  display: block;
+  margin-bottom: 1.5em;
+  color: #a89a86;
+  font-size: calc(var(--md-font-size) * 0.6);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.42em;
+}
+
+h2 {
+  text-align: center;
+  letter-spacing: 0.1em;
+  border-top: 1px solid var(--theme-rule);
+  border-bottom: 1px solid var(--theme-rule);
+  background-color: #fff;
+}
+
+h3 {
+  text-align: center;
+}
+
+h3::before,
+h3::after {
+  content: "";
+  display: inline-block;
+  width: 1.4em;
+  border-top: 1px solid #c4bbae;
+  vertical-align: 0.3em;
+}
+
+h3::before {
+  margin-right: 1.15em;
+}
+
+h3::after {
+  margin-left: 1.15em;
+}
+
+h4,
+h5,
+h6 {
+  color: #5f5f5f;
+  font-style: italic;
+  font-weight: 500;
+  text-align: center;
+}
+
+blockquote {
+  padding: 1.4em 0;
+  border: 1px solid #ddd4cb;
+  border-top: 1px dotted #c9c9c9;
+  border-bottom: 1px dotted #c9c9c9;
+  border-radius: 0;
+  background-color: #fcfaf6;
+  color: var(--theme-ink);
+  font-style: italic;
+  text-align: center;
+}
+
+blockquote p {
+  color: var(--theme-ink);
+}
+
+pre.code__pre,
+.hljs.code__pre {
+  border-color: #ece7e0;
+  background: #faf8f4;
+}
+
+table {
+  border-top: 2px solid var(--theme-ink);
+  border-bottom: 2px solid var(--theme-ink);
+}
+
+th {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+td {
+  color: #3d3d3d;
+}
+
+strong {
+  font-weight: 700;
+}
+
+figcaption,
+.md-figcaption {
+  font-size: calc(var(--md-font-size) * 0.78);
+  letter-spacing: 0.12em;
+}
+
+img {
+  box-shadow: 0 18px 36px rgba(17, 17, 17, 0.08);
+}

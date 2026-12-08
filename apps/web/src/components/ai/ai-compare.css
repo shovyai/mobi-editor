@@ -1,0 +1,311 @@
+/*
+ * AI 整篇重写的对照栏：一行一对，左边原文段，右边改后段。
+ * 它挂在编辑区里，对照时把编辑器盖住（编辑器只是隐藏，不卸载）；预览保持不变。
+ * 根节点是容器查询的容器：宽度由编辑区决定，不看屏幕宽度。
+ *
+ * 版面：没有行边框和底色块，只留行底分隔线；左侧 2px 色条表示种类（改写暖黄、新增 ok 绿、删除 danger 红）。
+ * 原文用次要文字色，改后用正文色；文章正文用无衬线 15px / 1.8，统计行和按钮保持 12 / 13px。
+ * 动效：打开和展开折叠时的浮起走 utils/motion.ts；其余只用令牌里的时长和缓动，只动 opacity / transform。
+ */
+.ai-compare {
+  container-type: inline-size;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--mobi-text);
+  font-size: var(--mobi-fs-sm);
+  line-height: 1.7;
+}
+
+.ai-compare__empty {
+  padding: 48px 16px;
+  color: var(--mobi-text-secondary);
+  text-align: center;
+}
+
+/* 列头：和面板小标题同一套（12px、0.16em、次要文字色），左边与行内文字对齐 */
+.ai-compare__heads {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+  padding: 12px 12px 4px 14px;
+  color: var(--mobi-text-secondary);
+  font-size: var(--mobi-fs-sm);
+  letter-spacing: 0.16em;
+}
+
+.ai-compare__fold {
+  display: block;
+  width: 100%;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--mobi-line);
+  color: var(--mobi-text-secondary);
+  font-size: var(--mobi-fs-sm);
+  text-align: center;
+  transition: background-color var(--mobi-dur-fast) var(--mobi-ease-standard);
+}
+
+.ai-compare__fold:hover {
+  background: var(--mobi-fill-press);
+}
+
+.ai-compare__fold:focus-visible {
+  outline: 2px solid var(--mobi-primary);
+  outline-offset: -2px;
+}
+
+/* 列表顶部留一点：第一行的悬浮按钮会探出行的上沿，不能被贴顶的统计行盖住 */
+.ai-compare__list {
+  padding-top: 14px;
+}
+
+/* 行：只有底部分隔线。左侧色条和选中底色在 ::before / 行本身上过渡，做一次 --mobi-dur-fast */
+.ai-compare__row {
+  position: relative;
+  padding: 14px 12px 14px 14px;
+  border-bottom: 1px solid var(--mobi-line);
+  cursor: pointer;
+  transition: background-color var(--mobi-dur-fast) var(--mobi-ease-standard);
+}
+
+.ai-compare__row::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--mobi-mark-bar);
+  opacity: 0;
+  transform-origin: left center;
+  transition:
+    opacity var(--mobi-dur-fast) var(--mobi-ease-standard),
+    background-color var(--mobi-dur-fast) var(--mobi-ease-standard);
+}
+
+.ai-compare__row[data-kind='changed']::before,
+.ai-compare__row[data-kind='added']::before,
+.ai-compare__row[data-kind='removed']::before {
+  opacity: 1;
+}
+
+.ai-compare__row[data-kind='added']::before {
+  background: var(--mobi-ok);
+}
+
+.ai-compare__row[data-kind='removed']::before {
+  background: var(--mobi-danger);
+}
+
+/* 保留过的改动：色条退到背景里，不再催人处理 */
+.ai-compare__row.is-kept::before {
+  opacity: 0.35;
+}
+
+.ai-compare__row.is-selected {
+  background: var(--mobi-fill-selected);
+}
+
+.ai-compare__row:focus-visible {
+  outline: 2px solid var(--mobi-primary);
+  outline-offset: -2px;
+}
+
+/* 编辑器里点了高亮跳到这一行：色条加粗亮一下再回落（只动 transform / opacity） */
+.ai-compare__row.is-flash::before {
+  animation: ai-bar-flash var(--mobi-dur-emphasis) var(--mobi-ease-emphasis);
+}
+
+@keyframes ai-bar-flash {
+  0% {
+    opacity: 0.4;
+    transform: scaleX(1);
+  }
+
+  40% {
+    opacity: 1;
+    transform: scaleX(3);
+  }
+
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.ai-compare__cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+}
+
+/* 文章正文：无衬线 15px / 1.8；原文次要色，改后正文色 */
+.ai-compare__cell {
+  min-width: 0;
+  font-family: var(--mobi-font-sans);
+  font-size: var(--mobi-fs-md);
+  line-height: 1.8;
+}
+
+.ai-compare__cell--original {
+  color: var(--mobi-text-secondary);
+}
+
+.ai-compare__cell--revised {
+  color: var(--mobi-text);
+}
+
+.ai-compare__row[data-kind='removed'] .ai-compare__cell--original .ai-compare__text {
+  text-decoration: line-through;
+  text-decoration-color: var(--mobi-danger);
+}
+
+.ai-compare__text {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* 逐字标注：原文一侧删掉的字划线（danger 字色在 blush 底上已测过对比度），改后一侧新增的字带暖黄底 */
+.ai-compare__text del {
+  border-radius: var(--mobi-radius-xs);
+  background: var(--mobi-danger-soft);
+  color: var(--mobi-danger);
+  text-decoration: line-through;
+  text-decoration-color: var(--mobi-danger);
+}
+
+.ai-compare__text ins {
+  border-radius: var(--mobi-radius-xs);
+  background: var(--mobi-mark);
+  color: var(--mobi-text);
+  text-decoration: none;
+}
+
+.ai-compare__placeholder {
+  color: var(--mobi-text-tertiary);
+  font-size: var(--mobi-fs-sm);
+}
+
+.ai-compare__uncertain,
+.ai-compare__kept {
+  display: inline-block;
+  margin-top: 2px;
+  color: var(--mobi-text-secondary);
+  font-family: var(--mobi-font-sans);
+  font-size: var(--mobi-fs-sm);
+  line-height: 1.6;
+}
+
+.ai-compare__uncertain {
+  margin-right: 8px;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+/* 「已保留」像盖章一样弹进来：只动 transform / opacity，用 seal 缓动 */
+.ai-compare__kept {
+  color: var(--mobi-ok);
+  animation: ai-seal-in var(--mobi-dur-base) var(--mobi-ease-seal) both;
+}
+
+@keyframes ai-seal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 行内按钮：悬浮在行的上沿，平时不显示；悬停（有鼠标时）、键盘聚焦到行内、选中时淡入 */
+.ai-compare__actions {
+  position: absolute;
+  top: -13px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--mobi-line);
+  border-radius: var(--mobi-radius-full);
+  background: var(--mobi-surface-raised);
+  box-shadow: var(--mobi-elev-1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--mobi-dur-fast) var(--mobi-ease-standard);
+}
+
+.ai-compare__row:focus-within .ai-compare__actions,
+.ai-compare__row.is-selected .ai-compare__actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .ai-compare__row:hover .ai-compare__actions {
+      opacity: 1;
+      pointer-events: auto;
+    }
+}
+
+.ai-compare__actions button {
+  padding: 0 10px;
+  height: 24px;
+  border-radius: var(--mobi-radius-full);
+  color: var(--mobi-text-secondary);
+  font-size: var(--mobi-fs-sm);
+  white-space: nowrap;
+  transition: background-color var(--mobi-dur-fast) var(--mobi-ease-standard);
+}
+
+.ai-compare__actions button:hover:not(:disabled) {
+  background: var(--mobi-fill-press);
+  color: var(--mobi-text);
+}
+
+.ai-compare__actions button:focus-visible {
+  outline: 2px solid var(--mobi-primary);
+  outline-offset: 1px;
+}
+
+.ai-compare__actions button:disabled {
+  opacity: 0.5;
+}
+
+/* 小标签只在上下排时用：左右排时列头已经说明了 */
+.ai-compare__tag {
+  display: none;
+  color: var(--mobi-text-tertiary);
+  font-family: var(--mobi-font-sans);
+  font-size: var(--mobi-fs-xs);
+  line-height: 1.6;
+}
+
+@container (max-width: 479px) {
+  .ai-compare__heads {
+      display: none;
+    }
+
+  .ai-compare__cols {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+  .ai-compare__tag {
+      display: block;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-compare__row.is-flash::before,
+    .ai-compare__kept {
+      animation: none;
+    }
+}

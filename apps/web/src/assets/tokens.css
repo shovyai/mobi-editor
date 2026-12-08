@@ -1,0 +1,220 @@
+/*
+ * 墨笔界面令牌。数值来自 docs/plans/ui-redesign-reference/mini-tokens.css。
+ * 浅色挂在 :root，深色挂在 .dark（网页用 class 切换，见 tailwind.config.cjs）。
+ * 预览纸 --mobi-paper 在深色下仍是浅色。
+ * 时长和曲线在 motion.css，下面一行引入。
+ */
+@import './motion.css';
+
+:root {
+  --mobi-bg: #FAF8F5;
+  --mobi-surface: #FFFEFC;
+  --mobi-surface-raised: #FFFEFC;
+  --mobi-surface-sunken: #FAF7F3;
+  --mobi-desk: #F1ECE6;
+  --mobi-field: #F4F0EB;
+  --mobi-paper: #FFFEFC;
+
+  --mobi-text: #24211E;
+  --mobi-text-secondary: #5A534D;
+  --mobi-text-tertiary: #706861;
+  --mobi-text-disabled: #B7AFA6;
+  --mobi-text-on-primary: #FAF8F5;
+  --mobi-text-on-ink: #F2EFE7;
+
+  --mobi-line: #E3DFD8;
+  --mobi-line-strong: #D4CEC4;
+  --mobi-fill-press: rgba(36, 33, 30, 0.05);
+  --mobi-fill-selected: #F1EEE9;
+  --mobi-scrim: rgba(23, 23, 19, 0.36);
+
+  --mobi-primary: #BD3F28;
+  --mobi-primary-fill: #BD3F28;
+  --mobi-primary-text: #BD3F28;
+  --mobi-primary-press: #A6361F;
+  --mobi-primary-soft: #FBEFEC;
+  --mobi-primary-selection: #F5D9D2;
+  --mobi-focus-ring: rgba(189, 63, 40, 0.16);
+  --mobi-ink-solid: #24211E;
+  --mobi-ink-950: #171713;
+  --mobi-brand-mark: #BD3F28;
+
+  /* 状态色：-色名 是色块上的深色字值，-soft 指向对应色块（底）；深浅色的色块都在下面 tint 一组里切换 */
+  --mobi-danger: #BE2D31;
+  --mobi-danger-soft: var(--mobi-tint-blush);
+  --mobi-caution: #8A5F1A;
+  --mobi-caution-soft: var(--mobi-tint-butter);
+  --mobi-ok: #3F6F5E;
+  --mobi-ok-soft: var(--mobi-tint-mint);
+  /* 「已复制」按钮的填充色：字用 --mobi-text-on-primary */
+  --mobi-ok-fill: #3F6F5E;
+  --mobi-info: #34447A;
+  --mobi-info-soft: var(--mobi-tint-peri);
+  --mobi-pro-gold: #A08652;
+  /* AI 改写的修订标记：以 caution-soft 为底再深一档。预览纸在深色下仍是浅色，预览里的高亮固定用 mark-paper */
+  --mobi-mark: #F2E0AE;
+  --mobi-mark-paper: #F2E0AE;
+  --mobi-mark-bar: #C9962F;
+
+  /* 色块只做背景，不用在文字、图标描边和按钮上；色块上的字用对应的 -ink */
+  --mobi-tint-mint: #DDEBDF;
+  --mobi-tint-mint-ink: #2F5A47;
+  --mobi-tint-butter: #F5E8BF;
+  --mobi-tint-butter-ink: #6B5420;
+  --mobi-tint-peri: #DDE3F4;
+  --mobi-tint-peri-ink: #34447A;
+  --mobi-tint-blush: #F5DFD8;
+  --mobi-tint-blush-ink: #8A3A2A;
+  --mobi-tint-sand: #ECE3D6;
+  --mobi-tint-sand-ink: #5E5448;
+
+  /* 自绘图标的色块（components/ui/icon/custom）：浅色同色块令牌，深色用 -ink 色混透明 */
+  --mobi-icon-sand: #ECE3D6;
+  --mobi-icon-peri: #DDE3F4;
+  --mobi-icon-mint: #DDEBDF;
+  --mobi-icon-butter: #F5E8BF;
+  --mobi-icon-blush: #F5DFD8;
+
+  --mobi-font-sans: -apple-system, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  --mobi-font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
+  /* 20px 以上的标题：自托管的思源宋体子集在前（assets/fonts.css），子集以外的字退回系统宋体 */
+  --mobi-font-title: "Mobi Title Serif", "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
+  --mobi-font-mono: "SF Mono", Menlo, "Roboto Mono", monospace;
+
+  /* 界面字号七档，用 rem 写，2560 档靠根字号整体放大。12px 只给计数、快捷键、标注 */
+  --mobi-fs-xs: 0.75rem;
+  --mobi-fs-sm: 0.84375rem;
+  --mobi-fs-md: 0.9375rem;
+  --mobi-fs-lg: 1.0625rem;
+  --mobi-fs-xl: 1.25rem;
+  --mobi-fs-2xl: 1.625rem;
+  --mobi-fs-3xl: 2.125rem;
+
+  /* 间距 4px 网格 */
+  --mobi-space-1: 4px;
+  --mobi-space-2: 8px;
+  --mobi-space-3: 12px;
+  --mobi-space-4: 16px;
+  --mobi-space-5: 20px;
+  --mobi-space-6: 24px;
+  --mobi-space-7: 32px;
+
+  /* 新三档圆角；下面的 -xs 到 -3xl 在迁移期保留，迁完后删除 */
+  --mobi-radius-panel: 24px;
+  --mobi-radius-card: 16px;
+  --mobi-radius-ctl: 12px;
+
+  --mobi-radius-xs: 4px;
+  --mobi-radius-sm: 6px;
+  --mobi-radius-md: 8px;
+  --mobi-radius-lg: 12px;
+  --mobi-radius-xl: 16px;
+  --mobi-radius-2xl: 20px;
+  --mobi-radius-3xl: 24px;
+  --mobi-radius-full: 999px;
+
+  --mobi-elev-ambient: 0 50px 40px rgba(0, 0, 0, 0.01), 0 50px 40px rgba(0, 0, 0, 0.02), 0 20px 40px rgba(0, 0, 0, 0.05), 0 3px 10px rgba(0, 0, 0, 0.08);
+  --mobi-elev-soft: 0 8px 24px rgba(36, 33, 30, 0.06), 0 1px 3px rgba(36, 33, 30, 0.08);
+  --mobi-elev-1: 0 1px 2px rgba(36, 33, 30, 0.05), 0 2px 8px rgba(36, 33, 30, 0.04);
+  --mobi-elev-2: 0 2px 6px rgba(36, 33, 30, 0.06), 0 12px 32px rgba(36, 33, 30, 0.08);
+  --mobi-elev-3: 0 -8px 32px rgba(36, 33, 30, 0.10);
+  --mobi-elev-4: 0 16px 48px rgba(36, 33, 30, 0.16);
+  --mobi-elev-fab: 0 6px 16px rgba(189, 63, 40, 0.28), 0 2px 4px rgba(189, 63, 40, 0.20);
+  /* 预览纸的暗边：浅色下是零宽透明，可以无条件拼进 box-shadow；深色下压暗纸周围的画布 */
+  --mobi-paper-rim: 0 0 0 0 transparent;
+
+  /* 写页浮动工具栏的高度和离卡片底边的距离：工具栏、文末留白、底部渐隐共用这两个数 */
+  --mobi-write-toolbar-h: 48px;
+  --mobi-write-toolbar-gap: 28px;
+  /* 手机写页 / 排版页底部主按钮区：48 的按钮 + 26 离底 + 22 到卡片。胶囊工具栏、卡片内边距、悬浮目录按钮共用 */
+  --mobi-mobile-cta-zone: 96px;
+  /* 手机排版页贴底主题条的高度（抓手 + 标题行 + 主题卡 + 样式 / 组件 / 下一步），预览区给它留位置 */
+  --mobi-mobile-strip-h: 270px;
+  /* 手机 AI 审阅卡的高度（头、说明、按钮），审阅期间卡片底边让出这么多 */
+  --mobi-mobile-review-h: 208px;
+  /* 手机写页的胶囊工具栏：两种模式下都是深色（深色模式下比卡片亮一档，免得融进去） */
+  --mobi-capsule: #24211E;
+  --mobi-capsule-text: #F2EFE7;
+
+  --mobi-toolbar-h: 44px;
+  --mobi-row-min: 56px;
+  --mobi-fab: 56px;
+}
+
+/* 超宽档（2560 起，和 utils/workspace-layout.ts 的 TIER_MIN_WIDTH.ultra 同一个数）整体放大 10%：
+   只改根字号，rem 写的字号令牌和 Tailwind 的间距跟着放大；px 写的手机预览宽度、正文排版宽度不变 */
+@media (min-width: 2560px) {
+  html {
+    font-size: 110%;
+  }
+}
+
+.dark {
+  color-scheme: dark;
+  --mobi-bg: #191715;
+  --mobi-surface: #1E1C1A;
+  --mobi-surface-raised: #252220;
+  --mobi-surface-sunken: #242120;
+  --mobi-desk: #121110;
+  --mobi-field: #2A2724;
+  --mobi-paper: #FFFEFC;
+
+  --mobi-text: #ECE9E4;
+  --mobi-text-secondary: #B4ACA0;
+  --mobi-text-tertiary: #988F85;
+  --mobi-text-disabled: #6E675F;
+  --mobi-text-on-primary: #FAF8F5;
+  --mobi-capsule: #3A3632;
+  --mobi-capsule-text: #ECE9E4;
+  --mobi-text-on-ink: #171713;
+
+  --mobi-line: #37332F;
+  --mobi-line-strong: #48433E;
+  --mobi-fill-press: rgba(236, 233, 228, 0.06);
+  --mobi-fill-selected: #2E2B28;
+  --mobi-scrim: rgba(0, 0, 0, 0.56);
+
+  --mobi-primary: #D1533D;
+  --mobi-primary-fill: #B8462F;
+  --mobi-primary-text: #E36D56;
+  --mobi-primary-press: #A33E29;
+  --mobi-primary-soft: #3A2420;
+  --mobi-primary-selection: #4A2A22;
+  --mobi-focus-ring: rgba(209, 83, 61, 0.24);
+  --mobi-ink-solid: #ECE9E4;
+
+  --mobi-tint-mint: #22322A;
+  --mobi-tint-mint-ink: #9CCDB4;
+  --mobi-tint-butter: #3A3220;
+  --mobi-tint-butter-ink: #E2C78A;
+  --mobi-tint-peri: #242B3D;
+  --mobi-tint-peri-ink: #A9B7E6;
+  --mobi-tint-blush: #3A2622;
+  --mobi-tint-blush-ink: #E8A89A;
+  --mobi-tint-sand: #2E2923;
+  --mobi-tint-sand-ink: #CFC4B4;
+
+  --mobi-icon-sand: color-mix(in srgb, var(--mobi-tint-sand-ink) 38%, transparent);
+  --mobi-icon-peri: color-mix(in srgb, var(--mobi-tint-peri-ink) 38%, transparent);
+  --mobi-icon-mint: color-mix(in srgb, var(--mobi-tint-mint-ink) 38%, transparent);
+  --mobi-icon-butter: color-mix(in srgb, var(--mobi-tint-butter-ink) 38%, transparent);
+  --mobi-icon-blush: color-mix(in srgb, var(--mobi-tint-blush-ink) 38%, transparent);
+
+  --mobi-danger: #E8726B;
+  --mobi-caution: #D9A650;
+  --mobi-ok: #7FB5A0;
+  --mobi-ok-fill: #356F5A;
+  --mobi-info: #A9B7E6;
+  --mobi-pro-gold: #C9AE78;
+  --mobi-mark: rgba(217, 166, 80, 0.30);
+  --mobi-mark-bar: #D9A650;
+
+  --mobi-elev-ambient: 0 30px 60px rgba(0, 0, 0, 0.45), 0 3px 10px rgba(0, 0, 0, 0.4);
+  --mobi-elev-soft: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --mobi-elev-1: 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --mobi-elev-2: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --mobi-elev-3: 0 -8px 32px rgba(0, 0, 0, 0.6);
+  --mobi-elev-4: 0 16px 48px rgba(0, 0, 0, 0.7);
+  --mobi-elev-fab: 0 6px 16px rgba(0, 0, 0, 0.5);
+  --mobi-paper-rim: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 0 56px 12px rgba(0, 0, 0, 0.5);
+}

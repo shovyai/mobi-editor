@@ -1,0 +1,28 @@
+{
+  "name": "@mobi/core",
+  "type": "module",
+  "version": "2.1.1",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "exports": {
+    ".": "./src/index.ts",
+    "./renderer": "./src/renderer/index.ts",
+    "./extensions": "./src/extensions/index.ts",
+    "./utils": "./src/utils/index.ts",
+    "./theme": "./src/theme/index.ts"
+  },
+  "dependencies": {
+    "@antv/infographic": "^0.2.16",
+    "@mobi/shared": "workspace:*",
+    "es-toolkit": "^1.45.1",
+    "fflate": "^0.8.2",
+    "front-matter": "^4.0.2",
+    "highlight.js": "^11.11.1",
+    "isomorphic-dompurify": "^3.7.1",
+    "marked": "^17.0.5",
+    "mermaid": "^11.13.0"
+  },
+  "devDependencies": {
+    "@mobi/config": "workspace:*"
+  }
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "default",
+    "label": "编辑黑白",
+    "criteria": "High-contrast monochrome editorial layout for opinion columns, commentary, interviews, and general-purpose public-account articles."
+  },
+  {
+    "id": "magazine",
+    "label": "奢刊衬线",
+    "criteria": "Premium serif editorial style for fashion, profiles, luxury brands, and polished brand storytelling."
+  },
+  {
+    "id": "press",
+    "label": "复古铅印",
+    "criteria": "Vintage letterpress and newspaper style for book reviews, history, humanities, and cultural essays."
+  },
+  {
+    "id": "insight",
+    "label": "行业洞察",
+    "criteria": "Calm professional report style for industry analysis, research findings, market trends, and business insight."
+  },
+  {
+    "id": "launch",
+    "label": "产品发布",
+    "criteria": "Crisp card-based product style for product launches, feature announcements, release notes, and startup updates."
+  },
+  {
+    "id": "brief",
+    "label": "对照简报",
+    "criteria": "Light product-page style with bold headlines, soft rounded cards, and hairline tables for product comparisons, model reviews, spec sheets, and pricing explainers."
+  },
+  {
+    "id": "legal",
+    "label": "琥珀手册",
+    "criteria": "Refined warm business style for brand stories, commercial narratives, professional services, and premium guides."
+  },
+  {
+    "id": "cyber",
+    "label": "霓虹粗野",
+    "criteria": "Bold high-contrast expressive style for technology trends, youth culture, strong opinions, and experimental content."
+  },
+  {
+    "id": "blueprint",
+    "label": "蓝图工程",
+    "criteria": "Dark engineering blueprint style for software architecture, technical plans, systems thinking, and developer documentation."
+  },
+  {
+    "id": "terminal",
+    "label": "绿屏极客",
+    "criteria": "Dark terminal-inspired style for coding tutorials, command-line guides, security notes, and highly technical walkthroughs."
+  },
+  {
+    "id": "minimalist",
+    "label": "留白日记",
+    "criteria": "Airy restrained style for personal essays, lifestyle writing, calm brand content, and reflective narratives."
+  },
+  {
+    "id": "academic",
+    "label": "研究论文",
+    "criteria": "Formal research-paper style for methods, evidence-heavy analysis, academic summaries, and rigorous long-form reports."
+  },
+  {
+    "id": "swiss",
+    "label": "瑞士网格",
+    "criteria": "Precise modernist grid style for design critique, project retrospectives, portfolios, and structured creative work."
+  },
+  {
+    "id": "ink",
+    "label": "水墨留白",
+    "criteria": "Chinese ink-wash style for cultural essays, biographies, traditional arts, philosophy, and literary reflection."
+  },
+  {
+    "id": "vermilion",
+    "label": "朱砂古卷",
+    "criteria": "Traditional vermilion scroll style for festivals, heritage, classical culture, ceremonies, and Chinese seasonal topics."
+  },
+  {
+    "id": "xuan",
+    "label": "宣纸信笺",
+    "criteria": "Warm rice-paper letter style for letters, memoirs, intimate essays, poetry, and gentle narrative writing."
+  },
+  {
+    "id": "porcelain",
+    "label": "青花瓷韵",
+    "criteria": "Blue-and-white porcelain style for crafts, museums, aesthetics, traditional design, and cultural education."
+  },
+  {
+    "id": "bloom",
+    "label": "花期柔粉",
+    "criteria": "Soft floral style for beauty, relationships, emotional wellness, women-focused lifestyle, and gentle personal stories."
+  },
+  {
+    "id": "candy",
+    "label": "糖果手账",
+    "criteria": "Playful notebook style for checklists, beginner education, parenting, light science, and friendly how-to content."
+  },
+  {
+    "id": "pop",
+    "label": "波普撞色",
+    "criteria": "Energetic pop style for campaigns, event promotion, calls to action, sales activities, and highly shareable content."
+  },
+  {
+    "id": "neon",
+    "label": "荧光夜行",
+    "criteria": "Dark neon nightlife style for entertainment, music, gaming, urban youth culture, and trend-driven topics."
+  },
+  {
+    "id": "sequence",
+    "label": "编号索引",
+    "criteria": "Automatically numbered chapter style for tutorials, frameworks, step-by-step methods, courses, and structured guides."
+  },
+  {
+    "id": "gallery",
+    "label": "展签白盒",
+    "criteria": "Museum-label white-space style for portfolios, photography, exhibitions, visual work, and design essays."
+  },
+  {
+    "id": "scoreboard",
+    "label": "赛报计分",
+    "criteria": "Sports scoreboard style for match reports, rankings, competitions, statistics, and performance recaps."
+  }
+]

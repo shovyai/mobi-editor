@@ -1,0 +1,15 @@
+# 只给本机开发用。密码 mobi 不是生产密钥，不要拿到公网。
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: mobi
+      POSTGRES_PASSWORD: mobi
+      POSTGRES_DB: mobi
+    ports:
+      - 127.0.0.1:54329:5432
+    volumes:
+      - mobi-api-pg:/var/lib/postgresql/data
+
+volumes:
+  mobi-api-pg:

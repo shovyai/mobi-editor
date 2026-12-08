@@ -1,0 +1,41 @@
+import type { BuiltinTemplate } from '../types'
+
+export const beauty: BuiltinTemplate = {
+  id: `industry-beauty`,
+  name: `美妆时尚`,
+  group: `industry`,
+  tags: [`美妆`, `时尚`, `种草`, `测评`],
+  themeId: `bloom`,
+  summary: `一件单品的个人体验分享：使用场景、质地感受、适合肤质、优缺点、购买建议`,
+  parts: [
+    `# 【产品名称】使用体验：【一句话个人感受】`,
+    `> 【一句话钩子：这是一份真实的个人使用记录，感受因人而异】`,
+    { block: `heading-soft-capsule`, state: { title: `使用场景`, subtitle: `什么时候用到它` } },
+    `我使用【产品名称】的时间是【使用周期】，主要用在【早晚、护肤后、底妆前等具体场景】。\n\n入手价格约【价格】，购买渠道是【渠道】。`,
+    { block: `heading-soft-capsule`, state: { title: `质地与上脸感受`, subtitle: `以下均为个人感受` } },
+    `**质地**：【稠度、颜色、气味的描述】。\n\n**涂抹过程**：【延展性、吸收速度、是否黏腻】。\n\n**使用之后**：【当天和第二天的真实感受】。\n\n以上都是我自己的使用感受，不同肤质、不同环境下可能不一样。`,
+    { block: `heading-soft-capsule`, state: { title: `适合肤质`, subtitle: `先对号入座` } },
+    `我的肤质：【干性/油性/混合/敏感等】。\n\n我觉得可能适合：【人群描述】；可能不太适合：【人群描述】。有过敏史或正在处理皮肤问题的朋友，建议先做局部试用，必要时咨询专业人士。`,
+    { block: `heading-soft-capsule`, state: { title: `优缺点`, subtitle: `说真话` } },
+    {
+      block: `list-balance-sheet`,
+      state: {
+        item1: `【优点一】`,
+        item1Desc: `【一句话说明】`,
+        item2: `【优点二】`,
+        item2Desc: `【一句话说明】`,
+        item3: `【优点三】`,
+        item3Desc: `【一句话说明】`,
+        item4: `【不足一】`,
+        item4Desc: `【一句话说明】`,
+        item5: `【不足二】`,
+        item5Desc: `【一句话说明】`,
+        item6: `【不足三】`,
+        item6Desc: `【一句话说明】`,
+      },
+    },
+    { block: `heading-soft-capsule`, state: { title: `购买建议`, subtitle: `适合的人再入手` } },
+    `如果你【符合的情况】，可以【入手/再观望】；如果你【不符合的情况】，可以先【试用小样/再看看】。\n\n规格与价格：【规格与价格】。购买时请认准【官方或授权渠道】。\n\n本文为个人使用分享，不构成对产品功效的承诺，请结合自身情况理性选择。【如为合作推广，请在此如实注明】`,
+    { block: `interactive-heartbeat-like`, state: { title: `如果这份分享对你有帮助，点个赞再走`, subtitle: `【下期预告，如：下期聊聊某类产品】`, buttonText: `` } },
+  ],
+}

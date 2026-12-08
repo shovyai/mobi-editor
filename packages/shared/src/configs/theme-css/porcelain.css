@@ -1,0 +1,181 @@
+/* 青花瓷韵：釉白瓷面、钴蓝描线，用瓷器口沿的双线做边框，菱形点缀如缠枝纹样。 */
+
+section,
+container {
+  --theme-accent: var(--md-primary-color);
+  --theme-ink: #14335c;
+  --theme-body: #41556f;
+  --theme-dim: #566f8a;
+  --theme-line: #c6d8e9;
+  --theme-surface: #eef4fa;
+  --theme-paper: #fbfdff;
+  --theme-panel: #f4f8fc;
+
+  --sk-space: 1;
+  --sk-h1-scale: 1.62;
+  --sk-h2-scale: 1.38;
+  --sk-h3-scale: 1.25;
+  --sk-h4-scale: 1.06;
+  --sk-h1-lead: 1.88;
+  --sk-h1-trail: 0.94;
+  --sk-h2-lead: 1.88;
+  --sk-h2-trail: 0.94;
+  --sk-h1-weight: 600;
+  --sk-h1-leading: 1.44;
+  --sk-h1-color: var(--theme-accent);
+  --sk-h2-weight: 600;
+  --sk-h2-color: var(--theme-accent);
+  --sk-h3-weight: 600;
+  --sk-h3-bar: 3px;
+  --sk-h3-pad: 0 0 0 0.8em;
+  --sk-h3-color: var(--theme-ink);
+  --sk-radius: 8px;
+  --sk-body-leading: 1.8;
+  --sk-body-tracking: 0.03em;
+  --sk-list-indent: 1.6em;
+  --sk-marker-color: var(--theme-accent);
+  --sk-code-radius: 5px;
+  --sk-code-color: var(--theme-accent);
+  --sk-code-surface: #e3eef8;
+  --sk-cell-pad: 0.74em 0.9em;
+  --sk-table-head-surface: var(--theme-accent);
+  --sk-table-head-ink: #f4f9fc;
+  --sk-table-head-line: var(--theme-accent);
+  --sk-table-zebra: var(--theme-surface);
+  --sk-img-radius: 6px;
+  --sk-link-color: var(--theme-accent);
+  --sk-strong-color: var(--theme-accent);
+  --sk-em-color: #3d6d9e;
+  --sk-hr-color: var(--theme-accent);
+
+  --md-alert-paper: var(--theme-panel);
+  --md-alert-ink: var(--theme-ink);
+
+  background: var(--theme-paper);
+  padding: 1.3em 1.15em 1.5em;
+  border: 4px double var(--theme-accent);
+  border-radius: 10px;
+}
+
+h1 {
+  padding: 0.85em 0.4em 0.8em;
+  text-align: center;
+  letter-spacing: 0.18em;
+  border-top: 3px double var(--theme-accent);
+  border-bottom: 3px double var(--theme-accent);
+}
+
+h1::before {
+  content: "BLUE & WHITE";
+  display: block;
+  margin-bottom: 0.8em;
+  color: var(--theme-dim);
+  font-size: calc(var(--md-font-size) * 0.56);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.34em;
+}
+
+h2 {
+  text-align: center;
+  letter-spacing: 0.14em;
+}
+
+h2::before,
+h2::after {
+  content: "◆";
+  color: #8fb0d3;
+  font-size: calc(var(--md-font-size) * 0.55);
+  vertical-align: 0.18em;
+}
+
+h2::before {
+  margin-right: 0.8em;
+}
+
+h2::after {
+  margin-left: 0.8em;
+}
+
+h3 {
+  letter-spacing: 0.1em;
+}
+
+h4,
+h5,
+h6 {
+  color: #3d6d9e;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+p {
+  text-align: justify;
+}
+
+li {
+  text-align: justify;
+}
+
+blockquote {
+  padding: 1em 1.3em 1.1em;
+  border: 4px double #a9c6e0;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #33506e;
+}
+
+blockquote::before {
+  content: "◆ ◆ ◆";
+  display: block;
+  margin-bottom: 0.6em;
+  color: #8fb0d3;
+  font-size: calc(var(--md-font-size) * 0.55);
+  letter-spacing: 0.4em;
+  text-align: center;
+}
+
+blockquote p {
+  color: #33506e;
+}
+
+pre.code__pre,
+.hljs.code__pre {
+  border-color: var(--theme-line);
+  background: #f4f9fc;
+}
+
+table {
+  border-top: 3px double var(--theme-accent);
+  border-bottom: 3px double var(--theme-accent);
+}
+
+th {
+  letter-spacing: 0.1em;
+}
+
+td {
+  border-bottom: 1px solid var(--theme-line);
+}
+
+em {
+  font-style: normal;
+  letter-spacing: 0.1em;
+}
+
+img {
+  border: 3px double #a9c6e0;
+  box-shadow: 0 12px 28px rgba(20, 51, 92, 0.1);
+}
+
+figcaption,
+.md-figcaption {
+  letter-spacing: 0.08em;
+}
+
+hr {
+  width: 44%;
+  margin-left: auto;
+  margin-right: auto;
+  border-top: 4px double var(--theme-accent);
+}

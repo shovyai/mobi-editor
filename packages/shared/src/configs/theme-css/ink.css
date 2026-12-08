@@ -1,0 +1,196 @@
+/*
+ * 水墨留白：宣白纸、一点洇开的墨与一枚朱印。
+ * 标题下落一点墨（椭圆墨团加一圈洇开的阴影），二级标题左边一道墨、行尾一枚朱印，分隔线收成一点墨。
+ * 主题不用渐变（公众号粘贴不可靠），墨的浓淡靠阴影表达。
+ * 注意：标题规则前面不要放注释，作用域包装器会把注释算进选择器，h1/h2 拿不到足够的特异性。
+ */
+
+section,
+container {
+  --theme-accent: var(--md-primary-color);
+  --theme-ink: #1f1d1a;
+  --theme-body: #4a4741;
+  --theme-dim: #6f685d;
+  --theme-line: #ddd8ce;
+  --theme-surface: #f1eee6;
+  --theme-paper: #faf8f3;
+  --theme-panel: #f6f3ec;
+  --theme-wash: #b8b1a3;
+
+  --sk-space: 1.15;
+  --sk-h1-scale: 1.62;
+  --sk-h2-scale: 1.38;
+  --sk-h3-scale: 1.25;
+  --sk-h4-scale: 1.06;
+  --sk-h1-lead: 1.635;
+  --sk-h1-trail: 0.817;
+  --sk-h2-lead: 1.635;
+  --sk-h2-trail: 0.817;
+  --sk-h1-weight: 600;
+  --sk-h1-leading: 1.42;
+  --sk-h2-weight: 600;
+  --sk-h3-weight: 600;
+  --sk-h3-color: #3b3833;
+  --sk-radius: 4px;
+  --sk-body-leading: 2.05;
+  --sk-body-tracking: 0.05em;
+  --sk-para-gap: 0.5;
+  --sk-list-indent: 1.6em;
+  --sk-marker-color: var(--theme-accent);
+  --sk-code-radius: 3px;
+  --sk-code-color: #3b3833;
+  --sk-cell-pad: 0.76em 0.9em;
+  --sk-table-head-line: var(--theme-wash);
+  --sk-table-zebra: #f5f2ea;
+  --sk-img-radius: 2px;
+  --sk-link-color: #2f2c27;
+  --sk-em-color: #6c675e;
+  --sk-hr-color: var(--theme-wash);
+
+  --md-alert-paper: var(--theme-panel);
+  --md-alert-ink: var(--theme-ink);
+
+  background: var(--theme-paper);
+  padding: 1.4em 2.2em 1.8em;
+}
+
+h1 {
+  padding: 0.4em 0 0.2em;
+  text-align: center;
+  letter-spacing: 0.22em;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 4.5em;
+  height: 0.3em;
+  margin: 0.9em auto 0;
+  border-radius: 50%;
+  background-color: #4a463f;
+  box-shadow: 0 0 0.5em 0.12em rgba(74, 70, 63, 0.3);
+}
+
+h2 {
+  padding: 0.28em 0 0.28em 0.9em;
+  text-align: left;
+  letter-spacing: 0.14em;
+  border-left: 0.3em solid var(--theme-ink);
+  background-color: #efebe0;
+}
+
+h2::after {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-left: 0.7em;
+  border-radius: 1px;
+  background-color: var(--theme-accent);
+  vertical-align: 0.1em;
+}
+
+h3 {
+  text-align: center;
+  letter-spacing: 0.12em;
+}
+
+h3::before,
+h3::after {
+  content: "·";
+  margin: 0 0.5em;
+  color: var(--theme-wash);
+}
+
+h4,
+h5,
+h6 {
+  color: #6c675e;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  text-align: center;
+}
+
+p {
+  text-align: left;
+  text-indent: 2em;
+}
+
+blockquote p,
+.markdown-alert p,
+li p,
+th p,
+td p,
+figcaption p,
+.md-figcaption p {
+  text-indent: 0;
+}
+
+blockquote {
+  padding: 0.9em 0 0.9em 1.6em;
+  border: 1px solid var(--theme-line);
+  border-left: 1px solid var(--theme-wash);
+  border-radius: 0;
+  background-color: #f6f3ec;
+  color: #5e594f;
+}
+
+blockquote::before {
+  content: "「";
+  display: block;
+  margin-bottom: -0.45em;
+  margin-left: -0.32em;
+  color: var(--theme-accent);
+  font-size: calc(var(--md-font-size) * 1.6);
+  font-weight: 400;
+  line-height: 1;
+}
+
+blockquote p {
+  color: #5e594f;
+  letter-spacing: 0.06em;
+}
+
+pre.code__pre,
+.hljs.code__pre {
+  background: #f6f3ec;
+}
+
+table {
+  border-top: 1px solid var(--theme-ink);
+  border-bottom: 1px solid var(--theme-ink);
+}
+
+th {
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+a {
+  border-bottom: 1px solid var(--theme-accent);
+}
+
+em {
+  font-style: normal;
+  letter-spacing: 0.12em;
+}
+
+img {
+  box-shadow: 0 14px 30px rgba(31, 29, 26, 0.08);
+}
+
+figcaption,
+.md-figcaption {
+  letter-spacing: 0.1em;
+}
+
+hr {
+  width: 22%;
+  height: 0.28em;
+  margin-left: auto;
+  margin-right: auto;
+  border-top: 0;
+  border-radius: 50%;
+  background-color: #6d675c;
+  box-shadow: 0 0 0.45em 0.1em rgba(74, 70, 63, 0.28);
+}

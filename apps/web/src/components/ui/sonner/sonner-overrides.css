@@ -1,0 +1,89 @@
+/*
+ * vue-sonner 自带的样式里写死了 400ms / 500ms 和默认 ease。这里把它的过渡和动画统一到动效令牌，
+ * 在 main.ts 里排在 'vue-sonner/style.css' 之后引入，选择器与它一致、靠顺序覆盖。
+ * 每条规则对应 node_modules/vue-sonner/lib/index.css 里的同名选择器。
+ * 例外：转圈的 12 根条（.sonner-loading-bar）保持它自带的 1.2s linear，不覆盖。
+ * 每根条用 -1.2s 到 -0.1s 的负 animation-delay 错开相位，延迟和 1.2s 周期是绑定的，改周期会让 12 根条不再均匀。
+ */
+
+[data-sonner-toaster] {
+  transition: transform var(--mobi-dur-emphasis) var(--mobi-ease-standard);
+}
+
+[data-sonner-toast] {
+  transition:
+    transform var(--mobi-dur-emphasis) var(--mobi-ease-standard),
+    opacity var(--mobi-dur-emphasis) var(--mobi-ease-standard),
+    height var(--mobi-dur-emphasis) var(--mobi-ease-standard),
+    box-shadow var(--mobi-dur-base) var(--mobi-ease-standard);
+}
+
+[data-sonner-toast][data-promise='true'] [data-icon] > svg {
+  animation: sonner-fade-in var(--mobi-dur-emphasis) var(--mobi-ease-standard) forwards;
+}
+
+[data-sonner-toast][data-styled='true'] [data-button] {
+  transition:
+    opacity var(--mobi-dur-emphasis) var(--mobi-ease-standard),
+    box-shadow var(--mobi-dur-base) var(--mobi-ease-standard);
+}
+
+[data-sonner-toast][data-styled='true'] [data-close-button] {
+  transition:
+    opacity var(--mobi-dur-fast) var(--mobi-ease-standard),
+    background var(--mobi-dur-base) var(--mobi-ease-standard),
+    border-color var(--mobi-dur-base) var(--mobi-ease-standard);
+}
+
+[data-sonner-toast] > * {
+  transition: opacity var(--mobi-dur-emphasis) var(--mobi-ease-standard);
+}
+
+[data-sonner-toast][data-removed='true'][data-front='false'][data-swipe-out='false'][data-expanded='false'] {
+  transition:
+    transform var(--mobi-dur-emphasis) var(--mobi-ease-exit),
+    opacity var(--mobi-dur-base) var(--mobi-ease-exit);
+}
+
+[data-sonner-toast][data-swipe-out='true'][data-y-position='bottom'],
+[data-sonner-toast][data-swipe-out='true'][data-y-position='top'] {
+  animation-duration: var(--mobi-dur-base);
+  animation-timing-function: var(--mobi-ease-exit);
+  animation-fill-mode: forwards;
+}
+
+.sonner-loading-wrapper[data-visible='false'] {
+  animation: sonner-fade-out var(--mobi-dur-base) var(--mobi-ease-exit) forwards;
+}
+
+.sonner-loader {
+  transition:
+    opacity var(--mobi-dur-base) var(--mobi-ease-standard),
+    transform var(--mobi-dur-base) var(--mobi-ease-standard);
+}
+
+/* 用户设置了「减少动态效果」时，vue-sonner 自己会用 !important 关掉动画，这里不需要再处理 */
+
+/*
+ * 提示条的状态色：vue-sonner 的 rich-colors 在 [data-sonner-theme] 上写死了一套绿 / 红 / 黄 / 蓝。
+ * 这里改指令牌：底用色块（-soft），字用色块上的深色字，边框与底同色（等于没有边框）。
+ * 选择器与库里的 [data-sonner-toaster][data-sonner-theme='light' | 'dark'] 同级，靠引入顺序覆盖；
+ * 色块与深色字的令牌在深色下自己切换，这里不分明暗。
+ */
+[data-sonner-toaster][data-sonner-theme] {
+  --success-bg: var(--mobi-ok-soft);
+  --success-border: var(--mobi-ok-soft);
+  --success-text: var(--mobi-ok);
+
+  --info-bg: var(--mobi-info-soft);
+  --info-border: var(--mobi-info-soft);
+  --info-text: var(--mobi-info);
+
+  --warning-bg: var(--mobi-caution-soft);
+  --warning-border: var(--mobi-caution-soft);
+  --warning-text: var(--mobi-caution);
+
+  --error-bg: var(--mobi-danger-soft);
+  --error-border: var(--mobi-danger-soft);
+  --error-text: var(--mobi-danger);
+}
