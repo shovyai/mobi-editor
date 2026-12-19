@@ -83,7 +83,7 @@ await cp(join(pluginRoot, `public/release.yml`), join(outRoot, `.github/workflow
 
 // 公开仓 README 去掉 monorepo 专属说明里对私有仓路径的依赖，保留构建命令
 const readme = await readFile(join(outRoot, `README.md`), `utf8`)
-await writeFile(join(outRoot, `README.md`), `${readme.trim()}\n\n## Public repository\n\nThis repository contains only the Obsidian plugin. The offline web app is a prebuilt binary, \`assets/mobi-offline.bin\`. It is not embedded in \`main.js\`: each release uploads it as a separate file, and \`main.js\` records its SHA-256 and downloads it on first use of offline mode.\n`)
+await writeFile(join(outRoot, `README.md`), `${readme.trim()}\n\n## Public repository\n\n[shovyai/obsidian-mobi](https://github.com/shovyai/obsidian-mobi) distributes Mobi Editor for Obsidian. Its bundled editor is the fully offline Mobi v5.0.0, built from the open-source [shovyai/mobi-editor](https://github.com/shovyai/mobi-editor) repository. Each plugin release carries the editor in a separate \`mobi-offline.bin\` asset. The plugin verifies the archive against the SHA-256 recorded in \`main.js\` before starting the editor locally.\n`)
 
 process.stdout.write(`3/3 完成\n`)
 process.stdout.write(`公开目录：${outRoot}\n`)

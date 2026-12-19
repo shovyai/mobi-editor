@@ -28,8 +28,8 @@ function memoryStorage(initial: Record<string, ArrayBuffer> = {}) {
 }
 
 describe(`离线包下载与校验`, () => {
-  it(`下载地址指向本插件自己的 Release，使用 obsidian-v 标签`, () => {
-    expect(offlinePackUrl(`0.1.1`)).toBe(`https://github.com/shovyai/mobi-editor/releases/download/obsidian-v0.1.1/mobi-offline.bin`)
+  it(`下载地址指向社区插件仓库的同名版本 Release`, () => {
+    expect(offlinePackUrl(`0.2.0`)).toBe(`https://github.com/shovyai/obsidian-mobi/releases/download/0.2.0/mobi-offline.bin`)
   })
 
   it(`sha256Hex 与 node:crypto 一致`, async () => {

@@ -67,6 +67,10 @@ docker compose up -d --build
 
 ### 方式三 · 独立离线 Obsidian 插件
 
+在 Obsidian 桌面端打开「设置 → 第三方插件 → 浏览」，搜索 **Mobi Editor**，安装并启用。首次打开墨笔时，插件会下载并校验当前版本的离线包。插件由 [shovyai/obsidian-mobi](https://github.com/shovyai/obsidian-mobi) 分发。
+
+如果需要在无网络的设备上完成首次安装，可以使用离线 ZIP。
+
 1. 从 [Releases](https://github.com/shovyai/mobi-editor/releases) 下载 `mobi-obsidian-plugin-v*.zip`，或在源码仓库安装依赖后运行 `pnpm package:obsidian`。
 2. 将 ZIP 解压到 `<Vault>/.obsidian/plugins/`，确认 `main.js`、`manifest.json`、`styles.css` 和 `mobi-offline.bin` 都直接位于 `<Vault>/.obsidian/plugins/mobi/`。
 3. 在 Obsidian 桌面端的「设置 → 第三方插件」开启第三方插件并启用 **Mobi Editor**。

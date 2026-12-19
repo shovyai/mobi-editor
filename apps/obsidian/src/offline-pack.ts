@@ -6,7 +6,7 @@ export const OFFLINE_PACK_FILE = `mobi-offline.bin`
 
 /** 离线包的下载地址；只从本插件自己的 GitHub Release 下载，版本号取自 manifest */
 export function offlinePackUrl(version: string): string {
-  return `https://github.com/shovyai/mobi-editor/releases/download/obsidian-v${version}/${OFFLINE_PACK_FILE}`
+  return `https://github.com/shovyai/obsidian-mobi/releases/download/${version}/${OFFLINE_PACK_FILE}`
 }
 
 export interface ExpectedPack {
